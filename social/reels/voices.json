@@ -6,10 +6,16 @@
   "cast": {
     "kompik": {
       "label": "Pepa",
-      "voice_id": null,
-      "voice_name": null,
-      "origin": "TBD",
-      "direction": "Přátelský, věcný, s úsměvem; vysvětluje sousedům, co se děje na radnici. Nepoučuje, nehodnotí. Tagy: [warmly] [curious] [excited] [surprised] [short pause]."
+      "voice_id": "F2a56ViUWdTFBVtOWgOU",
+      "voice_name": "Pepa – Mariánky",
+      "origin": "designed",
+      "direction": "Přátelský, věcný, s úsměvem; vysvětluje sousedům, co se děje na radnici. Nepoučuje, nehodnotí. Tagy: [warmly] [curious] [excited] [surprised] [short pause].",
+      "designed": {
+        "model": "eleven_ttv_v3",
+        "date": "2026-12-06",
+        "description": "Czech man in his early thirties, native Czech speaker, standard Czech without regional accent. Friendly, warm and confident baritone with a smile in the voice, like a well-informed neighbour explaining local town news in plain words. Lively but not cartoonish, clear articulation, natural conversational pacing, slight energy rise on questions. Close studio recording, no background noise.",
+        "picked": "preview 3 (Josef, 6. 12. 2026)"
+      }
     },
     "sestra": {
       "label": "Sestra",
