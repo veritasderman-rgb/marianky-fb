@@ -510,7 +510,7 @@ function outroLayer(b, t, script) {
   </g>
   <g opacity="${r1(prog(t, b.t0 + 0.5, b.t0 + 0.8) * 100) / 100}">
     ${src ? `<text x="${L.outroCX}" y="${L.footY - 36}" text-anchor="middle" font-family="Inter" font-weight="700" font-size="26" fill="${C.inkSoft}">${escapeXml(src)}</text>` : ''}
-    <text x="${L.outroCX}" y="${L.footY}" text-anchor="middle" font-family="Inter" font-weight="700" font-size="26" fill="${C.inkSoft}">${script.voice_credit ? `Animace a text: AI · hlas: ${escapeXml(script.voice_credit)} · redakce Za lepší Mariánské Lázně` : 'Animace a text: AI · redakce Za lepší Mariánské Lázně'}</text>
+    <text x="${L.outroCX}" y="${L.footY}" text-anchor="middle" font-family="Inter" font-weight="700" font-size="26" fill="${C.inkSoft}">${script.voice_credit ? `Animace, text i hlas: AI (${escapeXml(script.voice_credit)}) · Za lepší Mariánské Lázně` : 'Animace a text: AI · Za lepší Mariánské Lázně'}</text>
   </g>`;
 }
 
