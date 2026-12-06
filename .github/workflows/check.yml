@@ -1,0 +1,26 @@
+name: Kontrola PR
+
+# V každém pull requestu: validace fronty příspěvků a scénářů videí.
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - name: Fronta příspěvků
+        run: node scripts/publish-fb.js --check
+      - name: Scénáře videí
+        run: npm run reels:check
+      - name: Citace faktů proti článkům
+        run: node scripts/check-facts.js

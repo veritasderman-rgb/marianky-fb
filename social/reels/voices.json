@@ -1,0 +1,57 @@
+{
+  "_doc": "Obsazení hlasů animovaných příspěvků (ElevenLabs). Jedna postava = jeden hlas napříč všemi videi. `kompik` = hlavní postava Pepa (avatar Josefa Pavlovice; klíč zůstává kvůli motoru převzatému z HSPA). Role (senior, úředník…) jsou hlasy z knihovny ElevenLabs, ne klony skutečných osob.",
+  "provider": "ElevenLabs",
+  "model": "eleven_v4",
+  "voice_credit": "ElevenLabs (syntetické hlasy)",
+  "cast": {
+    "kompik": {
+      "label": "Pepa",
+      "voice_id": null,
+      "voice_name": null,
+      "origin": "TBD",
+      "direction": "Přátelský, věcný, s úsměvem; vysvětluje sousedům, co se děje na radnici. Nepoučuje, nehodnotí. Tagy: [warmly] [curious] [excited] [surprised] [short pause]."
+    },
+    "sestra": {
+      "label": "Sestra",
+      "voice_id": "ddTFUOkzYhNsqPMyUMfA",
+      "voice_name": "Kristýna – Warm & Natural Czech Voice",
+      "origin": "library",
+      "direction": "Vřelá, věcná, lehce unavená, ale s humorem. Tagy: [warmly] [tired] [sighs] [chuckles]."
+    },
+    "lekar": {
+      "label": "Lékař",
+      "voice_id": "wIVvVAl1JwzoLrqgYSiS",
+      "voice_name": "Jan - Warm & Confident Czech Narrator",
+      "origin": "library",
+      "direction": "Klidný, jistý, vysvětluje bez žargonu. Tagy: [warmly] [cautiously]."
+    },
+    "pacient": {
+      "label": "Pacient",
+      "voice_id": "EHnJdgAIwHYrnErfKwwv",
+      "voice_name": "Lukas Warm, Casual Storyteller",
+      "origin": "library",
+      "direction": "Obyčejný člověk, hovorový, trochu zmatený ze systému. Tagy: [curious] [frustrated sigh] [surprised]."
+    },
+    "senior": {
+      "label": "Senior",
+      "voice_id": "74AN1miXRSagO1nasQXA",
+      "voice_name": "Romáro",
+      "origin": "library",
+      "direction": "Přátelský starší pán, pomalejší, s nadhledem. Tagy: [warmly] [slowly] [chuckles]."
+    },
+    "urednik": {
+      "label": "Úředník",
+      "voice_id": "9OYSTw2TCCg2wyE2GaOb",
+      "voice_name": "Ales",
+      "origin": "library",
+      "direction": "Suchý, přesný, úřední tón; humor vzniká z kontrastu. Bez tagů, nanejvýš [clears throat]."
+    },
+    "zachranar": {
+      "label": "Záchranář",
+      "voice_id": "wNYzYiprejHCPi4voSeA",
+      "voice_name": "Karel – Clear Broadcast Reporter",
+      "origin": "library",
+      "direction": "Rychlý, jasný, úsporný. Tagy: [breathless] jen výjimečně."
+    }
+  }
+}

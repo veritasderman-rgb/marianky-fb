@@ -1,0 +1,16 @@
+{
+  "name": "marianky-fb",
+  "private": true,
+  "type": "module",
+  "description": "Animovaná videa a publikace pro FB stránku „Mariánky – víte, co se děje“",
+  "scripts": {
+    "reels:render": "node social/reels/render.js",
+    "reels:check": "node social/reels/render.js --check --all",
+    "maskot": "node scripts/maskot.js",
+    "publish": "node scripts/publish-fb.js",
+    "test": "node --test tests/"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2"
+  }
+}

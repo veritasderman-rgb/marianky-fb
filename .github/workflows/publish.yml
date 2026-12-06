@@ -1,0 +1,53 @@
+name: FB · publikace schválených příspěvků
+
+# Fronta = posts/*.json. Schválení = merge pull requestu do main.
+# Po merge (a každé ráno) pošle nové příspěvky na stránku „Mariánky – víte, co se děje“
+# přes Graph API jako naplánované; výsledek (id, stav) commitne zpět do JSON.
+# Kill switch: repo Variables → FB_PAUSED = 1.
+
+on:
+  push:
+    branches: [main]
+    paths: ['posts/**', 'assets/social/**']
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Jen zkouška bez Facebooku'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fb-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Publikovat
+        env:
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_PAUSED: ${{ vars.FB_PAUSED }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+        run: node scripts/publish-fb.js
+      - name: Zapsat stav do fronty
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain posts)" ]; then
+            git config user.name "marianky-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add posts
+            git commit -m "chore(posts): stav publikace [skip ci]"
+            git push
+          fi

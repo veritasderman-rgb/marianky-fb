@@ -1,0 +1,69 @@
+# marianky-fb
+
+Animovaná videa a publikace pro FB stránku **„Mariánky – víte, co se děje“**
+(https://www.facebook.com/profile.php?id=61597387016571). Obsah stránky vychází ze
+zpravy.lepsiml.cz (zprávy z radnice, usnesení rady a zastupitelstva, akce ve městě)
+a z témat, která zadá Josef.
+
+## Jak to funguje
+
+1. **Video**: scénář `social/reels/scripts/<slug>.json` → render → `assets/social/reels/<slug>.mp4`.
+   Motor je převzatý z HSPA Monitoru (github.com/veritasderman-rgb/hspa, `05_M1_Starter/social/reels`).
+   Průvodce videí je **Pepa** (kreslený avatar Josefa Pavlovice) — `social/reels/characters/kompik.js`
+   (soubor i funkce se jmenují po Kompíkovi kvůli kompatibilitě s HSPA). Modelový list: `npm run maskot`
+   → `assets/brand/pepa-list.png`.
+2. **Příspěvek**: `posts/<YYYY-MM-DD>-<slug>.json` (formát níže).
+3. **Schválení**: pull request → Josef zkontroluje video a text → **merge do main = schváleno**.
+4. **Publikace**: Action `publish.yml` pošle nové příspěvky přes Graph API na stránku jako
+   naplánované (Facebook je zveřejní sám v čase `publish_at`) a zapíše `fb.id` zpět.
+   Kill switch: repo Variables → `FB_PAUSED = 1`.
+
+Nikdy nemerguj vlastní PR. Do `main` jde jen to, co Josef schválil.
+
+## Příspěvek `posts/*.json`
+
+```json
+{
+  "type": "reel",
+  "publish_at": "2026-12-10T18:00:00+01:00",
+  "video": "assets/social/reels/prameny-dotace-jimani-2027.mp4",
+  "text": "Popisek příspěvku… \n\nAnimace, text a hlas: AI · zkontroloval člověk",
+  "link": "https://zpravy.lepsiml.cz/zpravy/…",
+  "is_ai_generated": true,
+  "approved_by": "Josef Pavlovic"
+}
+```
+
+`type`: `reel` (video 9:16, 3–90 s) · `photo` (`image`) · `text` (jen text, volitelně `link`).
+Časové pásmo v `publish_at` povinné (zima `+01:00`, léto `+02:00`). Graph API dovolí plánovat
+10 min až ~29 dní dopředu; vzdálenější příspěvek počká na pozdější běh.
+
+## Video — postup
+
+```bash
+npm ci
+npm run reels:check                                   # validace scénářů
+node social/reels/render.js <slug> --sheet --out out  # kontaktní arch (podívej se na něj)
+node social/reels/render.js <slug> --fit-voice        # délky beatů podle nahraných hlasů
+node social/reels/render.js <slug>                    # MP4 + plakát → assets/social/reels/
+node scripts/check-facts.js                           # citace faktů proti článkům na webu
+```
+
+Formát scénáře, beaty, dramaturgie a výroba hlasů přes ElevenLabs jsou stejné jako v HSPA
+(skill `animovane-prispevky` v repu hspa: `references/scenar.md`, `dramaturgie.md`, `hlasy.md`).
+Rozdíly: postava je Pepa, `article` je URL článku na zpravy.lepsiml.cz, koncová karta
+odkazuje na zpravy.lepsiml.cz, Florence se nepoužívá.
+
+## Červené linie
+
+- **Žádné číslo z paměti.** Každé číslo ve videu i v popisku stojí v článku; `facts[].quote`
+  je doslovná věta z článku (hlídá `scripts/check-facts.js` v PR).
+- **Obraz nesmí klamat.** Postavičky × `per` ±10 % od hodnoty (validátor), `footnote` říká, co je postavička.
+- **Fakta, ne útoky.** Popisujeme, co radnice rozhodla, kolik to stojí a odkud je zdroj.
+  Žádné nadávky, posměšky, hodnocení konkrétních lidí ani nedoložené domněnky.
+- **Žádné karikatury jiných skutečných osob.** Pepa je avatar Josefa na jeho přání; ostatní
+  postavičky jsou role (senior, úředník…), ne konkrétní lidé.
+- **AI transparentně.** Koncová karta nese „Animace a text: AI“ a kredit hlasu, popisek
+  „Animace, text a hlas: AI“, Reels `is_ai_generated: true`. Každý příspěvek schvaluje člověk
+  (`approved_by`) — výjimka z označování textu podle AI Actu čl. 50 odst. 4 stojí na lidské kontrole.
+- **Žádné tokeny v repu.** `FB_PAGE_TOKEN` a `FB_PAGE_ID` jsou jen v GitHub Secrets.
