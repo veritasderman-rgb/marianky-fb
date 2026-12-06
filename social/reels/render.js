@@ -80,12 +80,41 @@ export function posterTime(tl) {
   return tl.duration / 2;
 }
 
-async function encode(tl, outMp4, fps) {
+/** Spustí tento skript jako podproces, který vyrenderuje snímky [from, to) do adresáře jako PNG. */
+function renderChunk(scriptPath, from, to, dir, fps) {
+  return new Promise((ok, ko) => {
+    const p = spawn(process.execPath, [fileURLToPath(import.meta.url), scriptPath, '--chunk', String(from), String(to), dir, '--fps', String(fps)], { stdio: ['ignore', 'inherit', 'inherit'] });
+    p.on('close', c => (c === 0 ? ok() : ko(new Error(`render snímků ${from}–${to} skončil kódem ${c}`))));
+  });
+}
+
+// resvg-js drží nativní paměť každého vykresleného snímku (~10 MB) a V8 ji neuvolní,
+// takže dlouhé video v jednom procesu spadne na OOM. Snímky proto renderují krátké
+// podprocesy po CHUNK kusech (2 souběžně) do dočasného adresáře, ffmpeg je pak složí.
+const CHUNK = 120, PARALLEL = 2;
+
+async function encode(tl, outMp4, fps, scriptPath) {
   const wav = resolve(tmpdir(), `reel-${process.pid}.wav`);
+  const dir = resolve(tmpdir(), `reel-${process.pid}-frames`);
+  rmSync(dir, { recursive: true, force: true });
+  mkdirSync(dir, { recursive: true });
   writeWav(wav, audioTrack(tl));
+  const frames = Math.round(tl.duration * fps);
+  const t0 = Date.now();
+  const chunks = [];
+  for (let a = 0; a < frames; a += CHUNK) chunks.push([a, Math.min(frames, a + CHUNK)]);
+  let next = 0, doneN = 0;
+  await Promise.all(Array.from({ length: PARALLEL }, async () => {
+    while (next < chunks.length) {
+      const [a, b] = chunks[next++];
+      await renderChunk(scriptPath, a, b, dir, fps);
+      doneN += b - a;
+      process.stdout.write(`\r  snímky ${doneN}/${frames} (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
+    }
+  }));
   const ff = spawn('ffmpeg', [
     '-y', '-loglevel', 'error',
-    '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'png', '-i', '-',
+    '-framerate', String(fps), '-i', resolve(dir, '%05d.png'),
     '-i', wav,
     // kvalita: `crf` ve scénáři (výchozí 22); delší videa na šířku 24–26, ať se vejdou do ~3 MB
     '-c:v', 'libx264', '-preset', 'veryfast', '-tune', 'animation', '-crf', String(tl.script.crf || 22), '-pix_fmt', 'yuv420p',
@@ -97,18 +126,10 @@ async function encode(tl, outMp4, fps) {
     // Facebook Reels: AAC-LC stereo 48 kHz ≥ 128 kb/s
     '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-ac', '2',
     '-movflags', '+faststart', '-shortest', outMp4,
-  ], { stdio: ['pipe', 'inherit', 'inherit'] });
-  const done = new Promise((ok, ko) => ff.on('close', c => (c === 0 ? ok() : ko(new Error(`ffmpeg skončil kódem ${c}`)))));
-  const frames = Math.round(tl.duration * fps);
-  const t0 = Date.now();
-  for (let f = 0; f < frames; f++) {
-    const png = renderPng(frameSvg(tl, f / fps), dims(tl).W);
-    if (!ff.stdin.write(png)) await new Promise(r => ff.stdin.once('drain', r));
-    if (f % fps === 0) process.stdout.write(`\r  snímek ${f}/${frames} (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
-  }
-  ff.stdin.end();
-  await done;
+  ], { stdio: ['ignore', 'inherit', 'inherit'] });
+  await new Promise((ok, ko) => ff.on('close', c => (c === 0 ? ok() : ko(new Error(`ffmpeg skončil kódem ${c}`)))));
   rmSync(wav, { force: true });
+  rmSync(dir, { recursive: true, force: true });
   process.stdout.write(`\r  ${frames} snímků za ${((Date.now() - t0) / 1000).toFixed(0)} s          \n`);
 }
 
@@ -127,6 +148,14 @@ async function main() {
   if (!ref) { console.error('použití: node social/reels/render.js <slug|scénář.json> [--check|--sheet|--frame s] [--out dir]'); process.exit(2); }
   const { path, script } = loadScript(ref);
   const slug = script.slug || basename(path, '.json');
+  if (has('--chunk')) {                       // interní: podproces z encode()
+    const i = process.argv.indexOf('--chunk');
+    const [from, to, dir] = [Number(process.argv[i + 1]), Number(process.argv[i + 2]), process.argv[i + 3]];
+    const fpsC = Number(arg('--fps', script.fps || 30));
+    const tlC = compile(script), W = dims(tlC).W;
+    for (let f = from; f < to; f++) writeFileSync(resolve(dir, `${String(f + 1).padStart(5, '0')}.png`), renderPng(frameSvg(tlC, f / fpsC), W));
+    return;
+  }
   if (has('--fit-voice')) {
     // Délka beatu = nástup + skutečná řeč + rezerva na dech a střih. Tabule si časy
     // položek (`at`) drží samy, tam jen hlídáme, že se řeč vejde.
@@ -183,7 +212,7 @@ async function main() {
     return;
   }
   const mp4 = resolve(out, `${slug}.mp4`);
-  await encode(tl, mp4, fps);
+  await encode(tl, mp4, fps, path);
   const posterT = posterTime(tl);
   writeFileSync(resolve(out, `${slug}.png`), renderPng(frameSvg(tl, posterT), dims(tl).W));
   console.log(`✓ video → ${mp4}\n✓ plakát (${posterT.toFixed(1)} s) → ${resolve(out, `${slug}.png`)}`);

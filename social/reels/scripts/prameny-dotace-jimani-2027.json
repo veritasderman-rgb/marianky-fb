@@ -1,0 +1,118 @@
+{
+  "slug": "prameny-dotace-jimani-2027",
+  "article": "https://zpravy.lepsiml.cz/zpravy/2026-11-rada-schvalila-zadost-o-dotaci-485-tisic-korun-na-projekt-o",
+  "series": "Pepa vysvětluje",
+  "kicker": "Rada města · 19. 11. 2026",
+  "music": "social/reels/audio/music/hrava-pizzicato.mp3",
+  "crf": 25,
+  "facts": [
+    {
+      "id": "dotace",
+      "value": "485 000",
+      "unit": "Kč (žádost o dotaci od ministerstva kultury)",
+      "year": 2027,
+      "source": "Usnesení Rady města č. 1602/26",
+      "quote": "Rada města 19. 11. 2026 schválila, že město požádá ministerstvo kultury o dotaci 485 000 korun na projekt o historickém jímání a rozvodech minerálních pramenů."
+    },
+    {
+      "id": "spoluucast",
+      "value": "208 000",
+      "unit": "Kč (spoluúčast města)",
+      "year": 2027,
+      "source": "Usnesení Rady města č. 1602/26",
+      "quote": "Rada zároveň schválila spoluúčast města 208 000 korun."
+    },
+    {
+      "id": "celkem",
+      "value": "693 000",
+      "unit": "Kč (celkové náklady projektu)",
+      "year": 2027,
+      "source": "Usnesení Rady města č. 1602/26",
+      "quote": "Celkové náklady se předpokládají ve výši 693 000 korun."
+    }
+  ],
+  "footnote": "1 postavička = 100 000 Kč · usnesení rady č. 1602/26",
+  "source_line": "Zdroj: usnesení Rady města č. 1602/26 · zpravy.lepsiml.cz",
+  "beats": [
+    {
+      "type": "intro",
+      "dur": 5.6,
+      "emotion": "curious",
+      "line": "Víte, jak se kdysi *jímaly* naše prameny?",
+      "spoken": "[curious] Víte, jak se kdysi jímaly naše prameny? A kudy k vám vlastně tečou?",
+      "voice": "social/reels/voice/prameny-dotace-jimani-2027/01.mp3"
+    },
+    {
+      "type": "say",
+      "dur": 5.4,
+      "emotion": "explain",
+      "gesture": "point-up",
+      "line": "Město o tom chce udělat *výzkum*. Rada žádost o dotaci schválila.",
+      "spoken": "[warmly] Město o tom chce udělat výzkum. Rada města teď schválila žádost o dotaci.",
+      "voice": "social/reels/voice/prameny-dotace-jimani-2027/02.mp3"
+    },
+    {
+      "type": "group",
+      "dur": 5.4,
+      "emotion": "happy",
+      "fact": "dotace",
+      "id": "dotace",
+      "side": "left",
+      "role": "urednik",
+      "count": 5,
+      "per": 100000,
+      "value": "485 000",
+      "label": "Ministerstvo",
+      "line": "Od ministerstva kultury chce *485 000 korun*.",
+      "spoken": "[excited] Od ministerstva kultury chce čtyři sta osmdesát pět tisíc korun.",
+      "voice": "social/reels/voice/prameny-dotace-jimani-2027/03.mp3"
+    },
+    {
+      "type": "say",
+      "dur": 2.6,
+      "emotion": "curious",
+      "speaker": "pacient",
+      "guest_mood": "neutral",
+      "line": "A kolik dá ze svého *město*?",
+      "spoken": "[curious] A kolik na to dá ze svého město?",
+      "voice": "social/reels/voice/prameny-dotace-jimani-2027/04.mp3",
+      "speaker_label": "Soused"
+    },
+    {
+      "type": "group",
+      "dur": 6,
+      "emotion": "explain",
+      "fact": "spoluucast",
+      "id": "spoluucast",
+      "side": "right",
+      "role": "urednik",
+      "count": 2,
+      "per": 100000,
+      "value": "208 000",
+      "label": "Město",
+      "line": "*208 000 korun* z peněz na památku UNESCO.",
+      "spoken": "[warmly] Dvě stě osm tisíc korun. Z peněz, které má na péči o památku UNESCO.",
+      "voice": "social/reels/voice/prameny-dotace-jimani-2027/05.mp3"
+    },
+    {
+      "type": "punch",
+      "dur": 7.3,
+      "emotion": "proud",
+      "tone": "good",
+      "text": "Celkem 693 000 Kč",
+      "basis": "485 000 + 208 000 = 693 000 (článek: celkové náklady 693 000 korun)",
+      "line": "Ale jen když dotace *opravdu vyjde*!",
+      "spoken": "Dohromady šest set devadesát tři tisíc. [short pause] [warmly] Ale jen když dotace opravdu vyjde!",
+      "voice": "social/reels/voice/prameny-dotace-jimani-2027/06.mp3"
+    },
+    {
+      "type": "outro",
+      "dur": 5.9,
+      "line": "Další zprávy z radnice najdete na webu!",
+      "cta": "Víc na zpravy.lepsiml.cz",
+      "spoken": "[warmly] Další zprávy z radnice najdete na webu. Odkaz je v popisku!",
+      "voice": "social/reels/voice/prameny-dotace-jimani-2027/07.mp3"
+    }
+  ],
+  "voice_credit": "ElevenLabs"
+}

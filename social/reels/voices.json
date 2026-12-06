@@ -2,7 +2,7 @@
   "_doc": "Obsazení hlasů animovaných příspěvků (ElevenLabs). Jedna postava = jeden hlas napříč všemi videi. `kompik` = hlavní postava Pepa (avatar Josefa Pavlovice; klíč zůstává kvůli motoru převzatému z HSPA). Role (senior, úředník…) jsou hlasy z knihovny ElevenLabs, ne klony skutečných osob.",
   "provider": "ElevenLabs",
   "model": "eleven_v4",
-  "voice_credit": "ElevenLabs (syntetické hlasy)",
+  "voice_credit": "ElevenLabs",
   "cast": {
     "kompik": {
       "label": "Pepa",
