@@ -14,8 +14,10 @@ a z témat, která zadá Josef.
    → `assets/brand/pepa-list.png`.
 2. **Příspěvek**: `posts/<YYYY-MM-DD>-<slug>.json` (formát níže).
 3. **Schválení**: pull request → Josef zkontroluje video a text → **merge do main = schváleno**.
-4. **Publikace**: Action `publish.yml` pošle nové příspěvky přes Graph API na stránku jako
-   naplánované (Facebook je zveřejní sám v čase `publish_at`) a zapíše `fb.id` zpět.
+4. **Publikace**: Action `publish.yml` pošle nové příspěvky na stránku jako naplánované
+   (zveřejní se v čase `publish_at`) a zapíše `fb.id` zpět. Cesta podle secretu:
+   `ZERNIO_API_KEY` → přes Zernio (doporučeno, `docs/NASTAVENI-ZERNIO.md`),
+   jinak `FB_PAGE_ID` + `FB_PAGE_TOKEN` → přímo Graph API (`docs/NASTAVENI-FACEBOOK.md`).
    Kill switch: repo Variables → `FB_PAUSED = 1`.
 
 Nikdy nemerguj vlastní PR. Do `main` jde jen to, co Josef schválil.
@@ -66,4 +68,4 @@ odkazuje na zpravy.lepsiml.cz, Florence se nepoužívá.
 - **AI transparentně.** Koncová karta nese „Animace a text: AI“ a kredit hlasu, popisek
   „Animace, text a hlas: AI“, Reels `is_ai_generated: true`. Každý příspěvek schvaluje člověk
   (`approved_by`) — výjimka z označování textu podle AI Actu čl. 50 odst. 4 stojí na lidské kontrole.
-- **Žádné tokeny v repu.** `FB_PAGE_TOKEN` a `FB_PAGE_ID` jsou jen v GitHub Secrets.
+- **Žádné tokeny v repu.** `ZERNIO_API_KEY`, `FB_PAGE_TOKEN` a `FB_PAGE_ID` jsou jen v GitHub Secrets.

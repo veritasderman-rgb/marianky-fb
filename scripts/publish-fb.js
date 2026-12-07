@@ -9,8 +9,12 @@
 //   publish_at za víc než 28 dní               → zatím se přeskočí (vezme ho pozdější běh)
 // Výsledek (id, stav) se zapíše zpět do JSON a Action ho commitne → nic se nepošle dvakrát.
 //
-// Proměnné prostředí: FB_PAGE_ID, FB_PAGE_TOKEN (GitHub Secrets), FB_GRAPH_VERSION (výchozí v27.0),
-// DRY_RUN=1 → jen vypíše, co by udělal. FB_PAUSED=1 → nic neposílá (kill switch).
+// Dvě cesty na Facebook (podle toho, který secret je nastavený):
+//   ZERNIO_API_KEY            → přes Zernio (zernio.com, zdarma do 2 účtů; stránka připojená
+//                               jedním kliknutím přes OAuth, žádná Meta aplikace ani token stránky).
+//                               Volitelně ZERNIO_ACCOUNT_ID, jinak se vezme první připojený Facebook.
+//   FB_PAGE_ID + FB_PAGE_TOKEN → přímo přes Graph API (vlastní Meta aplikace, viz docs/).
+// FB_GRAPH_VERSION (výchozí v27.0), DRY_RUN=1 → jen vypíše, co by udělal. FB_PAUSED=1 → kill switch.
 //
 //   node scripts/publish-fb.js            # běžný běh
 //   DRY_RUN=1 node scripts/publish-fb.js  # zkouška bez Facebooku
@@ -25,6 +29,8 @@ const V = process.env.FB_GRAPH_VERSION || 'v27.0';
 const GRAPH = `https://graph.facebook.com/${V}`;
 const PAGE = process.env.FB_PAGE_ID;
 const TOKEN = process.env.FB_PAGE_TOKEN;
+const ZKEY = process.env.ZERNIO_API_KEY;
+const ZAPI = 'https://zernio.com/api/v1';
 const DRY = process.env.DRY_RUN === '1';
 const CHECK = process.argv.includes('--check');
 const MIN_AHEAD = 11 * 60, MAX_AHEAD = 28 * 24 * 3600;   // FB: > 10 min, < 29 (Reels) / 30 dní
@@ -116,6 +122,49 @@ async function publishText(p, when) {
   return { id: j.id, kind: 'text' };
 }
 
+// ── Zernio ────────────────────────────────────────────────────────────────
+async function zfetch(path, opts = {}) {
+  const r = await fetch(`${ZAPI}${path}`, { ...opts, headers: { Authorization: `Bearer ${ZKEY}`, 'Content-Type': 'application/json', ...(opts.headers || {}) } });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(`Zernio ${path}: ${j.error || j.message || r.status}`);
+  return j;
+}
+
+let zAccount = process.env.ZERNIO_ACCOUNT_ID || null;
+async function zernioAccount() {
+  if (zAccount) return zAccount;
+  const j = await zfetch('/accounts');
+  const list = j.accounts || j.data || (Array.isArray(j) ? j : []);
+  const fb = list.find(a => a.platform === 'facebook' && (a.isActive !== false));
+  if (!fb) throw new Error('V Zerniu není připojený žádný Facebook účet (Connect → Facebook → vybrat stránku Mariánky).');
+  log(`Zernio: Facebook účet ${fb.displayName || fb.username || ''} (${fb._id || fb.id})`);
+  return (zAccount = fb._id || fb.id);
+}
+
+async function zernioUpload(rel, contentType) {
+  const file = readFileSync(resolve(ROOT, rel));
+  const { uploadUrl, publicUrl } = await zfetch('/media/presign', { method: 'POST', body: JSON.stringify({ filename: basename(rel), contentType, size: file.length }) });
+  const up = await fetch(uploadUrl, { method: 'PUT', headers: { 'Content-Type': contentType }, body: file });
+  if (!up.ok) throw new Error(`Zernio upload ${rel}: ${up.status}`);
+  return publicUrl;
+}
+
+async function publishZernio(p, when) {
+  const accountId = await zernioAccount();
+  const body = { content: caption(p), platforms: [{ platform: 'facebook', accountId }] };
+  if (p.type === 'reel') {
+    body.mediaItems = [{ type: 'video', url: await zernioUpload(p.video, 'video/mp4') }];
+    body.platforms[0].platformSpecificData = { contentType: 'reel', isAiGenerated: p.is_ai_generated !== false, ...(p.title ? { title: p.title } : {}) };
+  } else if (p.type === 'photo') {
+    const ct = /\.png$/i.test(p.image) ? 'image/png' : 'image/jpeg';
+    body.mediaItems = [{ type: 'image', url: await zernioUpload(p.image, ct) }];
+  }
+  if (when) Object.assign(body, { scheduledFor: new Date(when * 1000).toISOString(), timezone: 'Europe/Prague' });
+  else body.publishNow = true;
+  const j = await zfetch('/posts', { method: 'POST', body: JSON.stringify(body) });
+  return { id: j.post?._id || j._id || j.id, kind: `${p.type} (zernio)` };
+}
+
 async function main() {
   const items = loadPosts();
   const errors = items.flatMap(({ f, post }) => validatePost(post, f));
@@ -123,7 +172,8 @@ async function main() {
   log(`Fronta: ${items.length} příspěvků, k odeslání ${items.filter(i => !i.post.fb?.id).length}.`);
   if (CHECK) return;
   if (process.env.FB_PAUSED === '1') { log('FB_PAUSED=1 — publikace je pozastavená, nic se neposílá.'); return; }
-  if (!DRY && (!PAGE || !TOKEN)) { console.error('Chybí FB_PAGE_ID nebo FB_PAGE_TOKEN (GitHub Secrets).'); process.exit(1); }
+  if (!DRY && !ZKEY && (!PAGE || !TOKEN)) { console.error('Chybí ZERNIO_API_KEY, nebo FB_PAGE_ID + FB_PAGE_TOKEN (GitHub Secrets).'); process.exit(1); }
+  log(`Cesta: ${ZKEY ? 'Zernio' : 'Graph API'}`);
 
   const now = Math.floor(Date.now() / 1000);
   let sent = 0, failed = 0;
@@ -136,7 +186,7 @@ async function main() {
     const how = when ? `naplánovat na ${post.publish_at}` : 'zveřejnit hned';
     if (DRY) { log(`[dry-run] ${f}: ${post.type} → ${how}`); continue; }
     try {
-      const fn = post.type === 'reel' ? publishReel : post.type === 'photo' ? publishPhoto : publishText;
+      const fn = ZKEY ? publishZernio : post.type === 'reel' ? publishReel : post.type === 'photo' ? publishPhoto : publishText;
       const res = await fn(post, when);
       post.fb = { ...res, state: when ? 'scheduled' : 'published', at: post.publish_at, sent_at: new Date().toISOString() };
       writeFileSync(path, JSON.stringify(post, null, 2) + '\n');

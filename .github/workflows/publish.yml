@@ -38,6 +38,8 @@ jobs:
         env:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          ZERNIO_ACCOUNT_ID: ${{ vars.ZERNIO_ACCOUNT_ID }}
           FB_PAUSED: ${{ vars.FB_PAUSED }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
         run: node scripts/publish-fb.js
