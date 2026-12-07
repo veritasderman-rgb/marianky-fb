@@ -1,0 +1,29 @@
+name: Ověření připojení k Facebooku
+
+# Ověří, že secret (ZERNIO_API_KEY, nebo FB_PAGE_ID + FB_PAGE_TOKEN) funguje a vidí stránku.
+# Nic nepublikuje. Výsledek je v anotaci běhu (název stránky / chyba).
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['content/**']
+    paths: ['scripts/publish-fb.js', '.github/workflows/verify.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Ověřit připojení
+        env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+        run: node scripts/publish-fb.js --verify
