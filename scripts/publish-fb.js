@@ -19,6 +19,7 @@
 //   node scripts/publish-fb.js            # běžný běh
 //   DRY_RUN=1 node scripts/publish-fb.js  # zkouška bez Facebooku
 //   node scripts/publish-fb.js --check    # jen validace fronty (běží i v PR)
+//   node scripts/publish-fb.js --verify   # ověří připojení (Zernio účet / token stránky), nic nepublikuje
 
 import { readFileSync, writeFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { resolve, basename } from 'node:path';
@@ -33,6 +34,7 @@ const ZKEY = process.env.ZERNIO_API_KEY;
 const ZAPI = 'https://zernio.com/api/v1';
 const DRY = process.env.DRY_RUN === '1';
 const CHECK = process.argv.includes('--check');
+const VERIFY = process.argv.includes('--verify');
 const MIN_AHEAD = 11 * 60, MAX_AHEAD = 28 * 24 * 3600;   // FB: > 10 min, < 29 (Reels) / 30 dní
 const TYPES = ['reel', 'photo', 'text'];
 
@@ -165,12 +167,35 @@ async function publishZernio(p, when) {
   return { id: j.post?._id || j._id || j.id, kind: `${p.type} (zernio)` };
 }
 
+async function verify() {
+  if (ZKEY) {
+    const j = await zfetch('/accounts');
+    const list = j.accounts || j.data || (Array.isArray(j) ? j : []);
+    const fb = list.filter(a => a.platform === 'facebook');
+    log(`Zernio: připojených účtů ${list.length}, z toho Facebook ${fb.length}`);
+    for (const a of fb) log(`::notice title=Zernio Facebook::${a.displayName || a.username || a.name || '?'} · id ${a._id || a.id} · aktivní ${a.isActive !== false}`);
+    if (!fb.length) { log('::error title=Zernio::Klíč funguje, ale není připojený žádný Facebook (Connect → Facebook → vybrat stránku).'); process.exit(1); }
+    return;
+  }
+  if (PAGE && TOKEN) {
+    const r = await fetch(`${GRAPH}/me?fields=id,name&access_token=${encodeURIComponent(TOKEN)}`);
+    const j = await r.json();
+    if (j.error) { log(`::error title=Graph API::${j.error.message}`); process.exit(1); }
+    log(`::notice title=Graph API::token patří stránce ${j.name} (${j.id})`);
+    return;
+  }
+  log('::error title=Připojení::Není nastavený ZERNIO_API_KEY ani FB_PAGE_ID + FB_PAGE_TOKEN.');
+  process.exit(1);
+}
+
 async function main() {
+  if (VERIFY) return verify();
   const items = loadPosts();
   const errors = items.flatMap(({ f, post }) => validatePost(post, f));
   if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
   log(`Fronta: ${items.length} příspěvků, k odeslání ${items.filter(i => !i.post.fb?.id).length}.`);
   if (CHECK) return;
+  if (!items.some(i => !i.post.fb?.id)) { log('Nic k odeslání.'); return; }
   if (process.env.FB_PAUSED === '1') { log('FB_PAUSED=1 — publikace je pozastavená, nic se neposílá.'); return; }
   if (!DRY && !ZKEY && (!PAGE || !TOKEN)) { console.error('Chybí ZERNIO_API_KEY, nebo FB_PAGE_ID + FB_PAGE_TOKEN (GitHub Secrets).'); process.exit(1); }
   log(`Cesta: ${ZKEY ? 'Zernio' : 'Graph API'}`);
