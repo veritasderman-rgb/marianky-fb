@@ -3,7 +3,7 @@
   "publish_at": "2026-12-12T12:30:00+01:00",
   "image": "assets/social/cards/dekovny-sloup-darci.png",
   "title": "Děkovný sloup postavili dárci",
-  "text": "Na Goethově náměstí stojí od letošního léta nový děkovný sloup se skleněnou sochou Panny Marie. Připravil ho Spolek Mariánský, přispělo přes tisíc dárců a příprava trvala 14 let.\n\nRozhovor s Rostislavem Hulenou a Radkem Míkou je v prosincovém Zpravodaji na straně 1 a 8.\n\nSledujte nás, ať to víte jako první. A kdo chce novinky jednou týdně do schránky: zpravy.lepsiml.cz/odber\n\nText a grafika: AI · zkontroloval člověk",
+  "text": "Na Goethově náměstí stojí od letošního léta nový děkovný sloup se skleněnou sochou Panny Marie. Připravil ho Spolek Mariánský, přispělo přes tisíc dárců a příprava trvala 14 let.\n\nRozhovor s Rostislavem Hulenou a Radkem Míkou je v prosincovém Zpravodaji na straně 1 a 8.\n\nSledujte nás, ať to víte jako první. A kdo chce novinky jednou týdně do schránky: zpravy.lepsiml.cz/odber",
   "link": "https://zpravy.lepsiml.cz/zpravodaj/2026-12",
   "is_ai_generated": true,
   "approved_by": "Josef Pavlovic (merge PR)",
@@ -16,5 +16,6 @@
   },
   "replaced": [
     "6b17e14c26fb39673c256122"
-  ]
+  ],
+  "replace": true
 }

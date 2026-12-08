@@ -29,7 +29,7 @@ Nikdy nemerguj vlastní PR. Do `main` jde jen to, co Josef schválil.
   "type": "reel",
   "publish_at": "2026-12-10T18:00:00+01:00",
   "video": "assets/social/reels/prameny-dotace-jimani-2027.mp4",
-  "text": "Popisek příspěvku… \n\nAnimace, text a hlas: AI · zkontroloval člověk",
+  "text": "Popisek příspěvku… \n\nSledujte nás, ať to víte jako první. …",
   "link": "https://zpravy.lepsiml.cz/zpravy/…",
   "is_ai_generated": true,
   "approved_by": "Josef Pavlovic"
@@ -86,7 +86,9 @@ nechá být.
   Žádné nadávky, posměšky, hodnocení konkrétních lidí ani nedoložené domněnky.
 - **Žádné karikatury jiných skutečných osob.** Pepa je avatar Josefa na jeho přání; ostatní
   postavičky jsou role (senior, úředník…), ne konkrétní lidé.
-- **AI transparentně.** Koncová karta nese „Animace a text: AI“ a kredit hlasu, popisek
-  „Animace, text a hlas: AI“, Reels `is_ai_generated: true`. Každý příspěvek schvaluje člověk
-  (`approved_by`) — výjimka z označování textu podle AI Actu čl. 50 odst. 4 stojí na lidské kontrole.
+- **AI transparentně, ale bez křiku.** Popisky příspěvků AI štítek nenesou (Josef nechce řádky typu
+  „Text: AI · zkontroloval člověk“). Texty před zveřejněním schvaluje člověk (`approved_by`) a redakce za ně
+  odpovídá, na tom stojí výjimka z označování textu podle AI Actu čl. 50 odst. 4. Videa dál nesou
+  `is_ai_generated: true` (štítek Mety) a nenápadný kredit na koncové kartě („Animace: AI“, u Pepy i kredit hlasu).
+  Realistické AI video skutečného člověka (deepfake) se musí označit vždy, viditelně v obraze.
 - **Žádné tokeny v repu.** `ZERNIO_API_KEY`, `FB_PAGE_TOKEN` a `FB_PAGE_ID` jsou jen v GitHub Secrets.
