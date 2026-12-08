@@ -3,7 +3,7 @@
   "publish_at": "2026-12-11T07:30:00+01:00",
   "video": "assets/social/reels/vikend-11-13-12.mp4",
   "title": "Víkend ve městě 11.–13. 12.",
-  "text": "Co se děje o víkendu:\n\nPátek: vánoční trh na zámku (14:00), varhanní koncert v evangelickém kostele (15:30), zahájení Vánoc a rozsvícení stromku v Domě Chopin (17:00)\nSobota: farmářské trhy (9:00), adventní víkend na kolonádě (13:00), Grinch tour (14:00), One Dollar Jazz v Library Baru (20:00)\nNeděle: vánoční koncert akordeonového orchestru v divadle a Dixieland Planá v Domě Chopin (obojí 17:00)\n\nKam vyrazíte vy?\n\nAnimace a text: AI · zkontroloval člověk",
+  "text": "Co se děje o víkendu:\n\nPátek: vánoční trh na zámku (14:00), varhanní koncert v evangelickém kostele (15:30), zahájení Vánoc a rozsvícení stromku v Domě Chopin (17:00)\nSobota: farmářské trhy (9:00), adventní víkend na kolonádě (13:00), Grinch tour (14:00), One Dollar Jazz v Library Baru (20:00)\nNeděle: vánoční koncert akordeonového orchestru v divadle a Dixieland Planá v Domě Chopin (obojí 17:00)\n\nKam vyrazíte vy?\n\nChcete vědět, co se ve městě děje, dřív než ostatní? Sledujte naši stránku. Týdenní přehled e-mailem: zpravy.lepsiml.cz/odber\n\nAnimace a text: AI · zkontroloval člověk",
   "link": "https://zpravy.lepsiml.cz/vydani/2026-12-06",
   "is_ai_generated": true,
   "approved_by": "Josef Pavlovic (merge PR)",
@@ -13,5 +13,6 @@
     "state": "scheduled",
     "at": "2026-12-11T07:30:00+01:00",
     "sent_at": "2026-12-08T10:51:55.898Z"
-  }
+  },
+  "replace": true
 }

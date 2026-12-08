@@ -2,7 +2,7 @@
   "type": "text",
   "publish_at": "2026-12-10T12:00:00+01:00",
   "title": "Kácení za 217 tisíc a 65 nových stromů",
-  "text": "Město zaplatí 217 tisíc korun za podzimní kácení dřevin. Smlouvu podepsalo 9. 11. Kde se kácí, kolik stromů padne a do kdy, registr smluv neuvádí.\n\nZároveň má být do poloviny prosince vysazeno celkem 65 nových stromů. Město vybírá i méně obvyklé druhy, které lépe snesou sucho a vysoké teploty (Zpravodaj 12/2026, s. 4).\n\nZdroje: registr smluv, Zpravodaj města 12/2026\n\nText: AI · zkontroloval člověk",
+  "text": "Město zaplatí 217 tisíc korun za podzimní kácení dřevin. Smlouvu podepsalo 9. 11. Kde se kácí, kolik stromů padne a do kdy, registr smluv neuvádí.\n\nZároveň má být do poloviny prosince vysazeno celkem 65 nových stromů. Město vybírá i méně obvyklé druhy, které lépe snesou sucho a vysoké teploty (Zpravodaj 12/2026, s. 4).\n\nZdroje: registr smluv, Zpravodaj města 12/2026\n\nSledujte nás, ať to víte jako první. A kdo chce novinky jednou týdně do schránky: zpravy.lepsiml.cz/odber\n\nText: AI · zkontroloval člověk",
   "link": "https://zpravy.lepsiml.cz/zpravy/2026-11-mesto-zaplati-217-tisic-korun-za-podzimni-kaceni-drevin",
   "is_ai_generated": true,
   "approved_by": "Josef Pavlovic (merge PR)",
@@ -12,5 +12,6 @@
     "state": "scheduled",
     "at": "2026-12-10T12:00:00+01:00",
     "sent_at": "2026-12-08T10:51:48.981Z"
-  }
+  },
+  "replace": true
 }

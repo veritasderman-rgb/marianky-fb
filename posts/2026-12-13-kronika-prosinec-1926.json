@@ -3,7 +3,7 @@
   "publish_at": "2026-12-13T14:00:00+01:00",
   "image": "assets/social/cards/kronika-prosinec-1926.png",
   "title": "Prosinec 1926: večery s přednáškami",
-  "text": "Jak se v Mariánkách žilo před sto lety? V prosinci 1926 se chodilo na přednášky. 4. 12. mluvil Dr. Erich Veidl o Brazílii a vystěhovalectví, 12. 12. lékárník Zintl o Wilhelmu Raabem.\n\nDalší výpisky z kroniky jsou v prosincovém Zpravodaji na straně 10.\n\nText a grafika: AI · zkontroloval člověk",
+  "text": "Jak se v Mariánkách žilo před sto lety? V prosinci 1926 se chodilo na přednášky. 4. 12. mluvil Dr. Erich Veidl o Brazílii a vystěhovalectví, 12. 12. lékárník Zintl o Wilhelmu Raabem.\n\nDalší výpisky z kroniky jsou v prosincovém Zpravodaji na straně 10.\n\nSledujte nás, ať to víte jako první. A kdo chce novinky jednou týdně do schránky: zpravy.lepsiml.cz/odber\n\nText a grafika: AI · zkontroloval člověk",
   "link": "https://zpravy.lepsiml.cz/zpravodaj/2026-12",
   "is_ai_generated": true,
   "approved_by": "Josef Pavlovic (merge PR)",
@@ -13,5 +13,6 @@
     "state": "scheduled",
     "at": "2026-12-13T14:00:00+01:00",
     "sent_at": "2026-12-08T10:52:01.788Z"
-  }
+  },
+  "replace": true
 }

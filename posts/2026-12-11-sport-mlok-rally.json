@@ -2,7 +2,7 @@
   "type": "text",
   "publish_at": "2026-12-11T12:00:00+01:00",
   "title": "Orientační běžci MLOK a rally Zenklových",
-  "text": "Sportovní okénko. Orientační běžci z klubu MLOK (TJ Lokomotiva) si v září vybojovali čtyři licence A na příští sezonu. Na mistrovství republiky na dlouhé trati navíc jejich závodník v kategorii H80A doběhl třetí.\n\nA motorsport: posádka Karel Zenkl a Lucie Zenklová vyhrála třídu A2 Českomoravského poháru rally a dojela všech osm závodů.\n\nGratulujeme!\n\nZdroje: Zpravodaj města 11/2026, s. 32 a 12/2026, s. 20\n\nText: AI · zkontroloval člověk",
+  "text": "Sportovní okénko. Orientační běžci z klubu MLOK (TJ Lokomotiva) si v září vybojovali čtyři licence A na příští sezonu. Na mistrovství republiky na dlouhé trati navíc jejich závodník v kategorii H80A doběhl třetí.\n\nA motorsport: posádka Karel Zenkl a Lucie Zenklová vyhrála třídu A2 Českomoravského poháru rally a dojela všech osm závodů.\n\nGratulujeme!\n\nZdroje: Zpravodaj města 11/2026, s. 32 a 12/2026, s. 20\n\nSledujte nás pro další zprávy z našeho města, ať jste to vy, kdo to ví jako první. Novinky posíláme jednou týdně i e-mailem: zpravy.lepsiml.cz/odber\n\nText: AI · zkontroloval člověk",
   "link": "https://zpravy.lepsiml.cz/zpravy/2026-12-orientacni-bezci-klubu-mlok-ziskali-ctyri-licence-a-pro-pris",
   "is_ai_generated": true,
   "approved_by": "Josef Pavlovic (merge PR)",
@@ -12,5 +12,6 @@
     "state": "scheduled",
     "at": "2026-12-11T12:00:00+01:00",
     "sent_at": "2026-12-08T10:51:54.216Z"
-  }
+  },
+  "replace": true
 }

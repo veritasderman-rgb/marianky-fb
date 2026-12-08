@@ -151,6 +151,11 @@ async function zernioUpload(rel, contentType) {
   return publicUrl;
 }
 
+/** Smaže v Zerniu naplánovaný post (výměna za novou verzi). Vyšlý post smazat nejde. */
+async function zernioDelete(id) {
+  await zfetch(`/posts/${id}`, { method: 'DELETE' });
+}
+
 async function publishZernio(p, when) {
   const accountId = await zernioAccount();
   const body = { content: caption(p), platforms: [{ platform: 'facebook', accountId }] };
@@ -193,9 +198,11 @@ async function main() {
   const items = loadPosts();
   const errors = items.flatMap(({ f, post }) => validatePost(post, f));
   if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
-  log(`Fronta: ${items.length} příspěvků, k odeslání ${items.filter(i => !i.post.fb?.id).length}.`);
+  // `"replace": true` = nahradit už naplánovaný post novou verzí (smazat starý v Zerniu, poslat nový)
+  const pending = i => !i.post.fb?.id || i.post.replace === true;
+  log(`Fronta: ${items.length} příspěvků, k odeslání ${items.filter(pending).length} (z toho výměn ${items.filter(i => i.post.fb?.id && i.post.replace === true).length}).`);
   if (CHECK) return;
-  if (!items.some(i => !i.post.fb?.id)) { log('Nic k odeslání.'); return; }
+  if (!items.some(pending)) { log('Nic k odeslání.'); return; }
   if (process.env.FB_PAUSED === '1') { log('FB_PAUSED=1 — publikace je pozastavená, nic se neposílá.'); return; }
   if (!DRY && !ZKEY && (!PAGE || !TOKEN)) { console.error('Chybí ZERNIO_API_KEY, nebo FB_PAGE_ID + FB_PAGE_TOKEN (GitHub Secrets).'); process.exit(1); }
   log(`Cesta: ${ZKEY ? 'Zernio' : 'Graph API'}`);
@@ -203,8 +210,20 @@ async function main() {
   const now = Math.floor(Date.now() / 1000);
   let sent = 0, failed = 0;
   for (const { f, path, post } of items) {
-    if (post.fb?.id) continue;
+    if (!pending({ post })) continue;
     const at = Math.floor(Date.parse(post.publish_at) / 1000);
+    if (post.fb?.id && post.replace === true) {
+      if (!ZKEY) { console.error(`✗ ${f}: výměna naplánovaného postu funguje jen přes Zernio`); failed++; continue; }
+      if (at - now < MIN_AHEAD) { log(`⏭ ${f}: ${post.publish_at} už je moc blízko nebo vyšel — výměnu přeskakuji, nechávám původní`); delete post.replace; writeFileSync(path, JSON.stringify(post, null, 2) + '\n'); continue; }
+      if (DRY) { log(`[dry-run] ${f}: smazat starý ${post.fb.id} a poslat novou verzi`); continue; }
+      try {
+        await zernioDelete(post.fb.id);
+        log(`🗑 ${f}: starý naplánovaný post ${post.fb.id} smazán`);
+        post.replaced = [...(post.replaced || []), post.fb.id];
+        delete post.fb;
+        writeFileSync(path, JSON.stringify(post, null, 2) + '\n');
+      } catch (err) { console.error(`✗ ${f}: smazání starého postu: ${err.message}`); failed++; continue; }
+    }
     const ahead = at - now;
     if (ahead > MAX_AHEAD) { log(`⏳ ${f}: ${post.publish_at} je dál než 28 dní — počká na pozdější běh`); continue; }
     const when = ahead >= MIN_AHEAD ? at : null;
@@ -214,6 +233,7 @@ async function main() {
       const fn = ZKEY ? publishZernio : post.type === 'reel' ? publishReel : post.type === 'photo' ? publishPhoto : publishText;
       const res = await fn(post, when);
       post.fb = { ...res, state: when ? 'scheduled' : 'published', at: post.publish_at, sent_at: new Date().toISOString() };
+      delete post.replace;
       writeFileSync(path, JSON.stringify(post, null, 2) + '\n');
       log(`✓ ${f}: ${post.type} → ${how} (id ${res.id})`);
       sent++;

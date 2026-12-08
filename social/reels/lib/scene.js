@@ -290,11 +290,11 @@ function badge(script, t) {
   ${kicker ? `<text x="${L.badgeX}" y="${L.kickerY}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="27" letter-spacing="3" fill="${C.inkSoft}" opacity="${r1(prog(t, 0.3, 0.6) * 100) / 100}">${kicker}</text>` : ''}`;
 }
 
-/** Značka stránky Mariánky („M!“ v zeleném kruhu, jako profilovka) vystředěná na 0,0, šířka 100. */
+/** Značka stránky Mariánky („ML!“ v tyrkysovém poli) vystředěná na 0,0, šířka 100. */
 function miniCompass(color = C.ink, bg = C.brand) {
   return `<g>
-    <circle cx="0" cy="0" r="46" fill="${bg}" stroke="${color}" stroke-width="5"/>
-    <text x="-4" y="21" text-anchor="middle" font-family="Inter" font-weight="900" font-size="58" letter-spacing="-3" fill="${C.white}">M<tspan fill="${C.amber}">!</tspan></text>
+    <rect x="-62" y="-44" width="124" height="88" rx="18" fill="${C.amber}" stroke="${color}" stroke-width="5"/>
+    <text x="0" y="17" text-anchor="middle" font-family="Inter" font-weight="900" font-size="46" letter-spacing="-2" fill="${C.ink}">ML!</text>
   </g>`;
 }
 
@@ -309,7 +309,7 @@ function bubble(b, t, anchor, { top = L.bubbleTop, tone = 'warn', above = false,
   const wMax = Math.max(...lines.map(lineWidth));
   const bw = wMax + padX * 2, bh = lines.length * lh + padY * 2 - (lh - fs) + 8;
   const bx = L.bubbleCX - bw / 2, by = above ? Math.max(L.bubbleTop, anchor[1] - 110 - bh) : top;
-  const emphColor = tone === 'good' ? C.greenDeep : '#B86E00';
+  const emphColor = tone === 'good' ? C.greenDeep : '#00807A';
   const texts = lines.map((ln, li) => {
     const lx = L.bubbleCX - lineWidth(ln) / 2;
     const yy = by + padY + fs * 0.86 + li * lh;

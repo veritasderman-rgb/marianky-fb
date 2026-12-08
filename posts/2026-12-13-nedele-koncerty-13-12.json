@@ -2,7 +2,7 @@
   "type": "text",
   "publish_at": "2026-12-13T10:00:00+01:00",
   "title": "Neděle 13. 12.: dva koncerty",
-  "text": "Neděle s muzikou, obojí od 17:00:\n\nAkordeonový orchestr, Vánoční koncert (Městské divadlo)\nDixieland Planá (Dům Chopin)\n\nKam vyrazíte vy?\n\nText: AI · zkontroloval člověk",
+  "text": "Neděle s muzikou, obojí od 17:00:\n\nAkordeonový orchestr, Vánoční koncert (Městské divadlo)\nDixieland Planá (Dům Chopin)\n\nKam vyrazíte vy?\n\nSledujte nás pro další zprávy z našeho města, ať jste to vy, kdo to ví jako první. Novinky posíláme jednou týdně i e-mailem: zpravy.lepsiml.cz/odber\n\nText: AI · zkontroloval člověk",
   "link": "https://zpravy.lepsiml.cz/vydani/2026-12-06",
   "is_ai_generated": true,
   "approved_by": "Josef Pavlovic (merge PR)",
@@ -12,5 +12,6 @@
     "state": "scheduled",
     "at": "2026-12-13T10:00:00+01:00",
     "sent_at": "2026-12-08T10:52:02.059Z"
-  }
+  },
+  "replace": true
 }
