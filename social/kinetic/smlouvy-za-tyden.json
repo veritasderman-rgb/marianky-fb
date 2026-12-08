@@ -1,0 +1,32 @@
+{
+  "title": "Smlouvy města *za týden*",
+  "kicker": "Kam jdou peníze",
+  "music": "social/reels/audio/music/hrava-pizzicato.mp3",
+  "slides": [
+    {
+      "big": "5 smluv",
+      "text": "za *2,5 milionu Kč*",
+      "note": "Zveřejnilo je město a jeho organizace v registru smluv od 29. 11. do 6. 12.",
+      "dur": 4.4
+    },
+    {
+      "big": "2 430 000 Kč",
+      "text": "prodloužení *nájmu nebytového prostoru*",
+      "note": "Smlouva města z 3. 12.",
+      "dur": 3.8
+    },
+    {
+      "big": "96 800 Kč",
+      "text": "*audit* pro Městskou dopravu",
+      "note": "Dodavatel 22HLAV s.r.o., smlouva z 30. 11.",
+      "dur": 3.8
+    },
+    {
+      "big": "2 smlouvy",
+      "text": "jsou v registru *bez ceny*",
+      "note": "U jedné z nich hlásí Hlídač státu vadu.",
+      "dur": 3.8
+    }
+  ],
+  "source": "Zdroj: registr smluv, týdenní přehled 6. 12. 2026 (zpravy.lepsiml.cz/penize)"
+}

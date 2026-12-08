@@ -30,6 +30,8 @@ const W = 1080, H = 1350, PAD = 88, MAXW = W - 2 * PAD;
 const AVATAR = readFileSync(resolve(ROOT, 'assets', 'brand', 'pepa-avatar.png')).toString('base64');
 
 /** Zalomí text s *zvýrazněním* do řádků; vrací [[{t, emph}], …]. */
+// české jednopísmenné předložky a spojky nezůstávají na konci řádku
+const glue = ws => ws.reduce((a, w) => { const last = a.at(-1); if (last && /^[vkszouaiVKSZOUAI]$/.test(last.t) && !last.glued) { last.t += '\u00A0' + w.t; last.emph = last.emph || w.emph; last.glued = true; } else a.push({ ...w }); return a; }, []);
 function wrap(text, size, weight, maxW) {
   const words = [];
   let emph = false;
@@ -43,7 +45,7 @@ function wrap(text, size, weight, maxW) {
   }
   const lines = [];
   let cur = [];
-  for (const w of words) {
+  for (const w of glue(words)) {
     const test = [...cur, w].map(x => x.t).join(' ');
     if (cur.length && measure(test, size, weight) > maxW) { lines.push(cur); cur = [w]; } else cur.push(w);
   }

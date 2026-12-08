@@ -1,0 +1,10 @@
+{
+  "type": "photo",
+  "publish_at": "2026-12-14T07:30:00+01:00",
+  "image": "assets/social/cards/stezka-hamrniky-finisuje.png",
+  "title": "Stezka do Hamrníků finišuje",
+  "text": "Nová pěší a cyklistická stezka mezi středem města a Hamrníky prochází závěrečnými technickými úpravami.\n\nZdroj: Zpravodaj města 12/2026, s. 5\n\nText a grafika: AI · zkontroloval člověk",
+  "link": "https://zpravy.lepsiml.cz/zpravodaj/2026-12",
+  "is_ai_generated": true,
+  "approved_by": "Josef Pavlovic (merge PR)"
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Advent ve městě *v číslech*",
+  "kicker": "Zprávy z radnice",
+  "music": "social/reels/audio/music/hrava-pizzicato.mp3",
+  "slides": [
+    { "big": "224 250 Kč", "text": "za *Vánoce v Domě Chopin*", "note": "Město je 9. 11. objednalo u své firmy Infocentrum Mariánské Lázně.", "dur": 4.2 },
+    { "big": "150 000 Kč", "text": "na *1. a 2. adventní víkend*", "note": "Pořádá Správa městských sportovišť, schválila rada 19. 11.", "dur": 4.2 },
+    { "big": "5", "text": "nových *světelných dekorací* na kolonádě", "note": "Podle obrázků dětí z místních mateřských škol.", "dur": 4.0 }
+  ],
+  "source": "Zdroje: registr smluv, usnesení rady z 19. 11. 2026, Zpravodaj města 12/2026"
+}

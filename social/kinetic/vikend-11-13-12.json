@@ -1,0 +1,35 @@
+{
+  "title": "Víkend ve městě: *co se kde děje*",
+  "kicker": "Tipy na víkend",
+  "music": "social/reels/audio/music/hrava-pizzicato.mp3",
+  "slides": [
+    {
+      "head": "Pátek 11. 12.",
+      "list": [
+        "14:00 | Kouzelný vánoční trh na zámku",
+        "15:30 | Varhanní koncert (Evangelický kostel)",
+        "17:00 | Zahájení Vánoc a rozsvícení stromku (Dům Chopin)"
+      ],
+      "dur": 5.2
+    },
+    {
+      "head": "Sobota 12. 12.",
+      "list": [
+        "9:00 | Farmářské trhy",
+        "13:00 | Adventní víkend na kolonádě",
+        "14:00 | Grinch tour na kolonádě",
+        "20:00 | One Dollar Jazz (Library Bar)"
+      ],
+      "dur": 5.6
+    },
+    {
+      "head": "Neděle 13. 12.",
+      "list": [
+        "17:00 | Akordeonový orchestr, Vánoční koncert (Městské divadlo)",
+        "17:00 | Dixieland Planá (Dům Chopin)"
+      ],
+      "dur": 4.8
+    }
+  ],
+  "source": "Zdroj: program akcí v týdenním přehledu 6. 12. 2026 (zpravy.lepsiml.cz)"
+}
