@@ -5,5 +5,12 @@
   "text": "Co je dnes ve městě:\n\n9:00 Farmářské trhy\n13:00 Adventní víkend na kolonádě\n14:00 Grinch tour na kolonádě\n20:00 One Dollar Jazz (Library Bar)\n\nHezkou sobotu!\n\nText: AI · zkontroloval člověk",
   "link": "https://zpravy.lepsiml.cz/vydani/2026-12-06",
   "is_ai_generated": true,
-  "approved_by": "Josef Pavlovic (merge PR)"
+  "approved_by": "Josef Pavlovic (merge PR)",
+  "fb": {
+    "id": "6b17e14f7838fc6c41849440",
+    "kind": "text (zernio)",
+    "state": "scheduled",
+    "at": "2026-12-12T08:00:00+01:00",
+    "sent_at": "2026-12-08T10:52:00.025Z"
+  }
 }

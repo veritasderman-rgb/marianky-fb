@@ -5,5 +5,12 @@
   "text": "Neděle s muzikou, obojí od 17:00:\n\nAkordeonový orchestr, Vánoční koncert (Městské divadlo)\nDixieland Planá (Dům Chopin)\n\nKam vyrazíte vy?\n\nText: AI · zkontroloval člověk",
   "link": "https://zpravy.lepsiml.cz/vydani/2026-12-06",
   "is_ai_generated": true,
-  "approved_by": "Josef Pavlovic (merge PR)"
+  "approved_by": "Josef Pavlovic (merge PR)",
+  "fb": {
+    "id": "6b17e1517838fc6c41849454",
+    "kind": "text (zernio)",
+    "state": "scheduled",
+    "at": "2026-12-13T10:00:00+01:00",
+    "sent_at": "2026-12-08T10:52:02.059Z"
+  }
 }

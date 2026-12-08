@@ -6,5 +6,12 @@
   "text": "Nejvytíženější zastávky ve městě mají nové elektronické panely. Ukazují aktuální odjezdy, a to včetně zpoždění.\n\nKde by se panel hodil ještě? Napište nám do komentářů.\n\nZdroj: Zpravodaj města 12/2026, s. 6\n\nText a grafika: AI · zkontroloval člověk",
   "link": "https://zpravy.lepsiml.cz/zpravodaj/2026-12",
   "is_ai_generated": true,
-  "approved_by": "Josef Pavlovic (merge PR)"
+  "approved_by": "Josef Pavlovic (merge PR)",
+  "fb": {
+    "id": "6b17e145282f638926d952f9",
+    "kind": "photo (zernio)",
+    "state": "scheduled",
+    "at": "2026-12-10T07:30:00+01:00",
+    "sent_at": "2026-12-08T10:51:50.665Z"
+  }
 }
