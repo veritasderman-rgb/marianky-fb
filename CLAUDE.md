@@ -56,6 +56,14 @@ Formát scénáře, beaty, dramaturgie a výroba hlasů přes ElevenLabs jsou st
 Rozdíly: postava je Pepa, `article` je URL článku na zpravy.lepsiml.cz, koncová karta
 odkazuje na zpravy.lepsiml.cz, Florence se nepoužívá.
 
+## Karty a kinetické texty (bez Pepy)
+
+- **Karta k foto-příspěvku**: `social/cards/<slug>.json` → `node scripts/card.js <slug>` →
+  `assets/social/cards/<slug>.png` (1080×1350). Přetečení textu skript odmítne.
+- **Kinetický text** (video bez Pepy a bez hlasu, jen text a hudba): `social/kinetic/<slug>.json` →
+  `node scripts/kinetic.js <slug> --sheet` (arch) → `node scripts/kinetic.js <slug>` (MP4 + plakát).
+- Stejné červené linie: každé číslo stojí ve zdroji uvedeném v `source` a v popisku.
+
 ## Červené linie
 
 - **Žádné číslo z paměti.** Každé číslo ve videu i v popisku stojí v článku; `facts[].quote`

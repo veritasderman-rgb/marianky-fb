@@ -1,0 +1,101 @@
+{
+  "slug": "zs-jih-jidelna-druzina",
+  "article": "https://zpravy.lepsiml.cz/zpravy/2026-11-administraci-zakazek-pro-stravovaci-provoz-zs-jih-objednalo",
+  "series": "Pepa vysvětluje",
+  "kicker": "Registr smluv · 18. 11. 2026",
+  "music": "social/reels/audio/music/hrava-pizzicato.mp3",
+  "crf": 25,
+  "facts": [
+    {
+      "id": "administrace",
+      "value": "120 395",
+      "unit": "Kč (administrace veřejných zakázek)",
+      "year": 2026,
+      "source": "Registr smluv, objednávka z 18. 11. 2026",
+      "quote": "Částka 120 395 Kč"
+    },
+    {
+      "id": "cena-neuvedena",
+      "value": "neuvedeno",
+      "unit": "cena modernizace",
+      "year": 2026,
+      "source": "Registr smluv",
+      "quote": "Jaké zakázky to budou a kolik má modernizace stravovacího provozu stát, registr neuvádí."
+    }
+  ],
+  "footnote": "1 postavička = 20 000 Kč · registr smluv",
+  "source_line": "Zdroj: registr smluv, úřední deska města · zpravy.lepsiml.cz",
+  "beats": [
+    {
+      "type": "intro",
+      "dur": 2.8,
+      "emotion": "curious",
+      "line": "Co se chystá na *ZŠ Jih*?",
+      "spoken": "[curious] Co se chystá na základce Jih?",
+      "voice": "social/reels/voice/zs-jih-jidelna-druzina/01.mp3"
+    },
+    {
+      "type": "say",
+      "dur": 4.4,
+      "emotion": "explain",
+      "gesture": "point-up",
+      "line": "Město chce *modernizovat* školní jídelnu.",
+      "spoken": "[warmly] Město chce modernizovat stravovací provoz školy, tedy jídelnu.",
+      "voice": "social/reels/voice/zs-jih-jidelna-druzina/02.mp3"
+    },
+    {
+      "type": "group",
+      "dur": 6.7,
+      "emotion": "explain",
+      "fact": "administrace",
+      "id": "administrace",
+      "side": "left",
+      "role": "urednik",
+      "count": 6,
+      "per": 20000,
+      "value": "120 395",
+      "label": "Administrace",
+      "line": "Na administraci zakázek dá *120 395 korun*.",
+      "spoken": "Na administraci zakázek si objednalo firmu. Za sto dvacet tisíc tři sta devadesát pět korun.",
+      "voice": "social/reels/voice/zs-jih-jidelna-druzina/03.mp3"
+    },
+    {
+      "type": "say",
+      "dur": 2.9,
+      "emotion": "curious",
+      "speaker": "pacient",
+      "guest_mood": "neutral",
+      "speaker_label": "Soused",
+      "line": "A kolik bude stát *celá* modernizace?",
+      "spoken": "[curious] A kolik bude stát celá modernizace?",
+      "voice": "social/reels/voice/zs-jih-jidelna-druzina/04.mp3"
+    },
+    {
+      "type": "say",
+      "dur": 2.6,
+      "emotion": "skeptic",
+      "gesture": "shrug",
+      "line": "To zatím registr smluv *neuvádí*.",
+      "spoken": "To zatím registr smluv neuvádí.",
+      "voice": "social/reels/voice/zs-jih-jidelna-druzina/05.mp3"
+    },
+    {
+      "type": "say",
+      "dur": 4.1,
+      "emotion": "happy",
+      "gesture": "point-right",
+      "line": "A na úřední desce je řízení o *nové družině*.",
+      "spoken": "[warmly] A na úřední desce už je řízení o stavbě nové družiny.",
+      "voice": "social/reels/voice/zs-jih-jidelna-druzina/06.mp3"
+    },
+    {
+      "type": "outro",
+      "dur": 5.6,
+      "line": "Další zprávy z radnice najdete na webu!",
+      "cta": "Víc na zpravy.lepsiml.cz",
+      "spoken": "[warmly] Další zprávy z radnice najdete na webu. Odkaz je v popisku!",
+      "voice": "social/reels/voice/zs-jih-jidelna-druzina/07.mp3"
+    }
+  ],
+  "voice_credit": "ElevenLabs"
+}

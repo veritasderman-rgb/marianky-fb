@@ -1,0 +1,118 @@
+{
+  "slug": "pamatky-dotace-2027",
+  "article": "https://zpravy.lepsiml.cz/usneseni/2026",
+  "series": "Pepa vysvětluje",
+  "kicker": "Rada města · 19. 11. 2026",
+  "music": "social/reels/audio/music/hrava-pizzicato.mp3",
+  "crf": 25,
+  "facts": [
+    {
+      "id": "our-heritage",
+      "value": "250 000",
+      "unit": "Kč (žádost o dotaci Our Heritage, Our Future 2027)",
+      "year": 2027,
+      "source": "Usnesení rady 136/27",
+      "quote": "Podání žádosti o dotaci – Our Heritage, Our Future 2027 136/27 250 000 Kč"
+    },
+    {
+      "id": "heritage-forum",
+      "value": "400 000",
+      "unit": "Kč (žádost o dotaci Heritage Forum 2027)",
+      "year": 2027,
+      "source": "Usnesení rady 136/29",
+      "quote": "Podání žádosti o dotaci – Heritage Forum Mariánské Lázně 2027 „Periferie zájmu“ 136/29 400 000 Kč"
+    },
+    {
+      "id": "regenerace",
+      "value": "193 000",
+      "unit": "Kč (zapojení dotace z Programu regenerace MPR a MPZ)",
+      "year": 2026,
+      "source": "Usnesení rady 136/2",
+      "quote": "Zapojení neinvestiční účelové dotace z Programu regenerace Městské památkové rezervace a Městské památkové zóny 136/2 193 000 Kč"
+    }
+  ],
+  "footnote": "1 postavička = 50 000 Kč · usnesení rady z 19. 11. 2026",
+  "source_line": "Zdroj: usnesení Rady města z 19. 11. 2026 · zpravy.lepsiml.cz",
+  "beats": [
+    {
+      "type": "intro",
+      "dur": 3.1,
+      "emotion": "curious",
+      "line": "Jak město shání peníze na *památky*?",
+      "spoken": "[curious] Jak město shání peníze na památky?",
+      "voice": "social/reels/voice/pamatky-dotace-2027/01.mp3"
+    },
+    {
+      "type": "group",
+      "dur": 5.2,
+      "emotion": "explain",
+      "fact": "our-heritage",
+      "id": "our-heritage",
+      "side": "left",
+      "role": "urednik",
+      "count": 5,
+      "per": 50000,
+      "value": "250 000",
+      "label": "Our Heritage",
+      "line": "*250 000 korun* chce na projekt Our Heritage, Our Future.",
+      "spoken": "Dvě stě padesát tisíc korun chce na projekt Our Heritage, Our Future.",
+      "voice": "social/reels/voice/pamatky-dotace-2027/02.mp3"
+    },
+    {
+      "type": "group",
+      "dur": 5.2,
+      "emotion": "happy",
+      "fact": "heritage-forum",
+      "id": "heritage-forum",
+      "side": "right",
+      "role": "urednik",
+      "count": 8,
+      "per": 50000,
+      "value": "400 000",
+      "label": "Heritage Forum",
+      "line": "Na Heritage Forum 2027 žádá *400 000 korun*.",
+      "spoken": "Na Heritage Forum dva tisíce dvacet sedm žádá čtyři sta tisíc korun.",
+      "voice": "social/reels/voice/pamatky-dotace-2027/03.mp3"
+    },
+    {
+      "type": "say",
+      "dur": 2.2,
+      "emotion": "curious",
+      "speaker": "pacient",
+      "guest_mood": "neutral",
+      "speaker_label": "Soused",
+      "line": "A už město něco *dostalo*?",
+      "spoken": "[curious] A už město něco dostalo?",
+      "voice": "social/reels/voice/pamatky-dotace-2027/04.mp3"
+    },
+    {
+      "type": "say",
+      "dur": 6.2,
+      "emotion": "proud",
+      "gesture": "point-up",
+      "line": "Ano, *193 000 korun* z programu na regeneraci památek.",
+      "spoken": "[warmly] Ano. Sto devadesát tři tisíc korun z programu na regeneraci památkové rezervace a zóny.",
+      "voice": "social/reels/voice/pamatky-dotace-2027/05.mp3"
+    },
+    {
+      "type": "punch",
+      "dur": 6.8,
+      "emotion": "explain",
+      "tone": "good",
+      "text": "Žádosti jsou podané",
+      "basis": "250 000 + 400 000 = 650 000 (usnesení 136/27 a 136/29)",
+      "line": "Jestli je *dostane*, teprve uvidíme.",
+      "spoken": "Dohromady žádá šest set padesát tisíc. [short pause] [warmly] Jestli je dostane, teprve uvidíme.",
+      "voice": "social/reels/voice/pamatky-dotace-2027/06.mp3"
+    },
+    {
+      "type": "outro",
+      "dur": 5.6,
+      "line": "Další zprávy z radnice najdete na webu!",
+      "cta": "Víc na zpravy.lepsiml.cz",
+      "spoken": "[warmly] Další zprávy z radnice najdete na webu. Odkaz je v popisku!",
+      "voice": "social/reels/voice/pamatky-dotace-2027/07.mp3"
+    }
+  ],
+  "voice_credit": "ElevenLabs"
+}

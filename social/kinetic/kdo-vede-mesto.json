@@ -1,0 +1,33 @@
+{
+  "title": "Kdo teď *vede město*?",
+  "kicker": "Nové vedení",
+  "music": "social/reels/audio/music/hrava-pizzicato.mp3",
+  "slides": [
+    {
+      "text": "Zastupitelstvo se sešlo *24. 11.* v Domě Chopin a zvolilo vedení města.",
+      "dur": 4.0
+    },
+    {
+      "big": "Martin Hurajčík",
+      "text": "starosta",
+      "dur": 3.2
+    },
+    {
+      "big": "Miloslav Pelc",
+      "text": "1. místostarosta",
+      "dur": 3.2
+    },
+    {
+      "big": "Samuel Zabolotný",
+      "text": "2. místostarosta",
+      "dur": 3.2
+    },
+    {
+      "big": "13",
+      "text": "usnesení přijalo zastupitelstvo na prvním zasedání",
+      "note": "Přehled všech najdete na zpravy.lepsiml.cz/usneseni",
+      "dur": 4.0
+    }
+  ],
+  "source": "Zdroje: Zpravodaj města 12/2026, s. 4; usnesení zastupitelstva z 24. 11. 2026"
+}
