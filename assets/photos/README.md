@@ -9,7 +9,7 @@ Popisy, místa, tagy a hodnocení jsou v [`katalog.json`](katalog.json). Výběr
 
 Album „Foto Mariánské Lázně březen 2020“ bylo celé duplikátem alba „Mariánské Lázně březen 2020“, proto tu není.
 
-**Autor fotek: DOPLNIT** (uvádět u každého použití: „Foto: …“).
+**Autor fotek: Redakce** (uvádět u každého použití: „Foto: Redakce“).
 
 Pravidla:
 
