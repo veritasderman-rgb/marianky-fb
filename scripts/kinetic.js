@@ -172,7 +172,7 @@ ${wl.map((ln, j) => `<text x="${PAD + 230}" y="${y - 2 + j * 56}" font-family="I
 <text x="${W / 2}" y="${cy + 484}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="34" fill="${T.onAccent}">Novinky jednou týdně e-mailem</text>
 <text x="${W / 2}" y="${cy + 534}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="44" fill="${T.onAccent}">zpravy.lepsiml.cz/odber</text></g>
 <g opacity="${p}">${wrap(s.source || '', 28, 700, MAXW).map((ln, j) => `<text x="${W / 2}" y="${cy + 660 + j * 38}" text-anchor="middle" font-family="Inter" font-weight="700" font-size="28" fill="${T.muted}">${esc(ln.map(w => w.t).join(' '))}</text>`).join('')}
-<text x="${W / 2}" y="${H - 120}" text-anchor="middle" font-family="Inter" font-weight="700" font-size="26" fill="${T.muted}">Animace a text: AI · zkontroloval člověk</text></g>`);
+<text x="${W / 2}" y="${H - 120}" text-anchor="middle" font-family="Inter" font-weight="700" font-size="26" fill="${T.muted}">Animace: AI · Za lepší Mariánské Lázně</text></g>`);
   }
   if (t < outroT0) parts.push(brandBar(clamp(t / 0.5)));
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${parts.join('\n')}</svg>`;
