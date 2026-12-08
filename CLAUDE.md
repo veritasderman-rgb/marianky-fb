@@ -73,8 +73,8 @@ odkazuje na zpravy.lepsiml.cz, Florence se nepoužívá.
 
 ## Výměna naplánovaného postu
 
-Post s `fb.id` a `"replace": true` publikace přes Zernio nahradí: starý naplánovaný post smaže
-a pošle novou verzi (staré id zapíše do `replaced`). Post, který už vyšel nebo vychází do 10 minut,
+Post s `fb.id` a `"replace": true` publikace přes Zernio nahradí:
+nejdřív pošle novou verzi a teprve potom smaže starou (id zapíše do `replaced`; když smazání selže, uloží ho do `delete_pending` a zkusí to při dalším běhu). Post, který už vyšel nebo vychází do 10 minut,
 nechá být.
 
 ## Červené linie
