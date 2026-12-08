@@ -50,17 +50,18 @@ function logo(x, y, s) {
 
 function titulka(fotka) {
   const W = 1640, H = 624, X = 300, SIRKA = 560, FOTO_X = 930;
-  const nadpis = zalom('Co radnice rozhodla, kolik to stojí a odkud to víme.', 52, 900, SIRKA);
-  let y = 104;
+  const nadpis = zalom('S námi to víte dřív.', 62, 900, 615);
+  const podnadpis = zalom('Co se děje na radnici a v Mariánkách, každý den na jednom místě.', 28, 500, SIRKA);
+  let y = 110;
   const casti = [];
   casti.push(logo(X, y, 84));
   casti.push(`<text x="${X + 104}" y="${y + 40}" font-size="34" font-weight="900" letter-spacing="0.5" fill="${CERN}">MARIÁNKY</text>`);
   casti.push(`<text x="${X + 104}" y="${y + 74}" font-size="24" font-weight="700" fill="${TYRKYS_TMAVY}">víte, co se děje</text>`);
-  y += 84 + 70;
-  for (const r of nadpis) { casti.push(`<text x="${X}" y="${y}" font-size="52" font-weight="900" letter-spacing="-1.2" fill="${CERN}">${esc(r)}</text>`); y += 60; }
+  y += 84 + 86;
+  for (const r of nadpis) { casti.push(`<text x="${X}" y="${y}" font-size="62" font-weight="900" letter-spacing="-1.5" fill="${CERN}">${esc(r)}</text>`); y += 72; }
+  y += 6;
+  for (const r of podnadpis) { casti.push(`<text x="${X}" y="${y}" font-size="28" font-weight="500" fill="#333">${esc(r)}</text>`); y += 38; }
   y += 18;
-  casti.push(`<text x="${X}" y="${y}" font-size="24" font-weight="500" fill="#444">Každý den na Facebooku, jednou týdně e-mailem.</text>`);
-  y += 44;
   casti.push(`<text x="${X}" y="${y}" font-size="24" font-weight="800" fill="${TYRKYS_TMAVY}">zpravy.lepsiml.cz</text>`);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
   <rect width="${W}" height="${H}" fill="${KREM}"/>
