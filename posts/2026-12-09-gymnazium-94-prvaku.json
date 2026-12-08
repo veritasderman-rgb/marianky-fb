@@ -3,7 +3,7 @@
   "publish_at": "2026-12-09T12:00:00+01:00",
   "image": "assets/social/cards/gymnazium-94-prvaku.png",
   "title": "94 prváků na gymnáziu a obchodní akademii",
-  "text": "Do prvních ročníků Gymnázia a obchodní akademie Mariánské Lázně letos nastoupilo 94 žáků: 32 na obchodní akademii, 30 na čtyřleté gymnázium a 32 do primy. Všechny nové třídy jsou plné.\n\nŠkolní rok začal adaptačním pobytem v Lázních Kynžvart, kam žáci došli pěšky. Pobyty platí dotace z výzvy „Posílení sociální stability v Karlovarském kraji“.\n\nZdroj: Zpravodaj města 11/2026, s. 23\n\nText a grafika: AI · zkontroloval člověk",
+  "text": "Do prvních ročníků Gymnázia a obchodní akademie Mariánské Lázně letos nastoupilo 94 žáků: 32 na obchodní akademii, 30 na čtyřleté gymnázium a 32 do primy. Všechny nové třídy jsou plné.\n\nŠkolní rok začal adaptačním pobytem v Lázních Kynžvart, kam žáci došli pěšky. Pobyty platí dotace z výzvy „Posílení sociální stability v Karlovarském kraji“.\n\nZdroj: Zpravodaj města 11/2026, s. 23\n\nSledujte nás pro další zprávy z našeho města, ať jste to vy, kdo to ví jako první. Novinky posíláme jednou týdně i e-mailem: zpravy.lepsiml.cz/odber\n\nText a grafika: AI · zkontroloval člověk",
   "link": "https://zpravy.lepsiml.cz/zpravy/2026-12-do-prvnich-rocniku-gymnazia-a-obchodni-akademie-nastoupilo-9",
   "is_ai_generated": true,
   "approved_by": "Josef Pavlovic (merge PR)",
@@ -13,5 +13,6 @@
     "state": "scheduled",
     "at": "2026-12-09T12:00:00+01:00",
     "sent_at": "2026-12-08T10:51:48.401Z"
-  }
+  },
+  "replace": true
 }

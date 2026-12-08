@@ -64,6 +64,19 @@ odkazuje na zpravy.lepsiml.cz, Florence se nepoužívá.
   `node scripts/kinetic.js <slug> --sheet` (arch) → `node scripts/kinetic.js <slug>` (MP4 + plakát).
 - Stejné červené linie: každé číslo stojí ve zdroji uvedeném v `source` a v popisku.
 
+## Brand
+
+- Barvy jako lepsiml.cz: krémová `#FAF8F3`, černá `#111111`, tyrkysová `#00B2A8`; logo **ML!**.
+  Aktivní téma je v `social/brand.json` (karty a kinetické texty), animace s Pepou berou barvy
+  z `social/reels/lib/palette.js`. Další varianty jsou v `THEMES` ve `scripts/card.js`.
+- Každý post končí výzvou ke sledování a odkazem na týdenní newsletter `zpravy.lepsiml.cz/odber`.
+
+## Výměna naplánovaného postu
+
+Post s `fb.id` a `"replace": true` publikace přes Zernio nahradí:
+nejdřív pošle novou verzi a teprve potom smaže starou (id zapíše do `replaced`; když smazání selže, uloží ho do `delete_pending` a zkusí to při dalším běhu). Post, který už vyšel nebo vychází do 10 minut,
+nechá být.
+
 ## Červené linie
 
 - **Žádné číslo z paměti.** Každé číslo ve videu i v popisku stojí v článku; `facts[].quote`

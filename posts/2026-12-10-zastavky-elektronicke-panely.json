@@ -3,7 +3,7 @@
   "publish_at": "2026-12-10T07:30:00+01:00",
   "image": "assets/social/cards/zastavky-elektronicke-panely.png",
   "title": "Na zastávkách uvidíte i zpoždění",
-  "text": "Nejvytíženější zastávky ve městě mají nové elektronické panely. Ukazují aktuální odjezdy, a to včetně zpoždění.\n\nKde by se panel hodil ještě? Napište nám do komentářů.\n\nZdroj: Zpravodaj města 12/2026, s. 6\n\nText a grafika: AI · zkontroloval člověk",
+  "text": "Nejvytíženější zastávky ve městě mají nové elektronické panely. Ukazují aktuální odjezdy, a to včetně zpoždění.\n\nKde by se panel hodil ještě? Napište nám do komentářů.\n\nZdroj: Zpravodaj města 12/2026, s. 6\n\nSledujte nás pro další zprávy z našeho města, ať jste to vy, kdo to ví jako první. Novinky posíláme jednou týdně i e-mailem: zpravy.lepsiml.cz/odber\n\nText a grafika: AI · zkontroloval člověk",
   "link": "https://zpravy.lepsiml.cz/zpravodaj/2026-12",
   "is_ai_generated": true,
   "approved_by": "Josef Pavlovic (merge PR)",
@@ -13,5 +13,6 @@
     "state": "scheduled",
     "at": "2026-12-10T07:30:00+01:00",
     "sent_at": "2026-12-08T10:51:50.665Z"
-  }
+  },
+  "replace": true
 }

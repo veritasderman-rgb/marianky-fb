@@ -3,7 +3,7 @@
   "publish_at": "2026-12-10T18:00:00+01:00",
   "video": "assets/social/reels/zs-jih-jidelna-druzina.mp4",
   "title": "Co se chystá na ZŠ Jih",
-  "text": "Na ZŠ Jih se chystá modernizace jídelny (stravovacího provozu). Město si 18. 11. objednalo firmu Z + M Partner, která za 120 395 Kč zajistí administraci veřejných zakázek. Kolik bude stát samotná modernizace, registr smluv zatím neuvádí.\n\nA na úřední desce už je i řízení ke stavbě nové družiny ZŠ Jih.\n\nZdroje: registr smluv, úřední deska města\n\nAnimace, text a hlas: AI · zkontroloval člověk",
+  "text": "Na ZŠ Jih se chystá modernizace jídelny (stravovacího provozu). Město si 18. 11. objednalo firmu Z + M Partner, která za 120 395 Kč zajistí administraci veřejných zakázek. Kolik bude stát samotná modernizace, registr smluv zatím neuvádí.\n\nA na úřední desce už je i řízení ke stavbě nové družiny ZŠ Jih.\n\nZdroje: registr smluv, úřední deska města\n\nChcete vědět, co se ve městě děje, dřív než ostatní? Sledujte naši stránku. Týdenní přehled e-mailem: zpravy.lepsiml.cz/odber\n\nAnimace, text a hlas: AI · zkontroloval člověk",
   "link": "https://zpravy.lepsiml.cz/zpravy/2026-11-administraci-zakazek-pro-stravovaci-provoz-zs-jih-objednalo",
   "is_ai_generated": true,
   "approved_by": "Josef Pavlovic (merge PR)",
@@ -13,5 +13,6 @@
     "state": "scheduled",
     "at": "2026-12-10T18:00:00+01:00",
     "sent_at": "2026-12-08T10:51:52.398Z"
-  }
+  },
+  "replace": true
 }
