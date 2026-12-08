@@ -8,11 +8,13 @@
   "is_ai_generated": true,
   "approved_by": "Josef Pavlovic (merge PR)",
   "fb": {
-    "id": "6b17e14726fb39673c256100",
+    "id": "6b17ea7e40705dbb254fc7a9",
     "kind": "reel (zernio)",
     "state": "scheduled",
     "at": "2026-12-10T18:00:00+01:00",
-    "sent_at": "2026-12-08T10:51:52.398Z"
+    "sent_at": "2026-12-08T11:31:11.859Z"
   },
-  "replace": true
+  "replaced": [
+    "6b17e14726fb39673c256100"
+  ]
 }
