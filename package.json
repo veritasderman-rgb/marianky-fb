@@ -8,7 +8,7 @@
     "reels:check": "node social/reels/render.js --check --all",
     "maskot": "node scripts/maskot.js",
     "publish": "node scripts/publish-fb.js",
-    "test": "node --test tests/"
+    "test": "node --test \"tests/**/*.test.js\""
   },
   "devDependencies": {
     "@resvg/resvg-js": "^2.6.2"

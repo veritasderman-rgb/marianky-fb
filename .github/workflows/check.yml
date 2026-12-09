@@ -18,6 +18,8 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci
+      - name: Testy (klient Zernio API v2)
+        run: npm test
       - name: Fronta příspěvků
         run: node scripts/publish-fb.js --check
       - name: Scénáře videí
