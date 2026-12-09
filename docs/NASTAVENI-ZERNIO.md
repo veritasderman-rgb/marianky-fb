@@ -19,3 +19,11 @@ Naplánované příspěvky pak uvidíš v kalendáři Zernia; Facebook je zveře
 
 Klíč nevkládej do chatu ani do repa. Když ho zrušíš v Zerniu, publikace se zastaví.
 Cesta přímo přes Graph API (vlastní Meta aplikace) zůstává jako záloha: `docs/NASTAVENI-FACEBOOK.md`.
+
+## API v2
+
+Skript volá Zernio API v2 (`https://api.zernio.com/v2`, klient `scripts/lib/zernio.js`). Klíč je
+stejný jako pro v1, nic se nepřenastavuje. `npm run publish -- --verify` (nebo Action **Verify**)
+ukáže připojené stránky se stavem `connected`. Zernio podporuje v1 do 7. 3. 2027, nové funkce
+(například Instagram) dává už jen do v2.
+

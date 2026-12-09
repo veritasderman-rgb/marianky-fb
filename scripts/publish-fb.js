@@ -10,7 +10,7 @@
 // Výsledek (id, stav) se zapíše zpět do JSON a Action ho commitne → nic se nepošle dvakrát.
 //
 // Dvě cesty na Facebook (podle toho, který secret je nastavený):
-//   ZERNIO_API_KEY            → přes Zernio (zernio.com, zdarma do 2 účtů; stránka připojená
+//   ZERNIO_API_KEY            → přes Zernio API v2 (scripts/lib/zernio.js; zdarma do 2 účtů; stránka připojená
 //                               jedním kliknutím přes OAuth, žádná Meta aplikace ani token stránky).
 //                               Volitelně ZERNIO_ACCOUNT_ID, jinak se vezme první připojený Facebook.
 //   FB_PAGE_ID + FB_PAGE_TOKEN → přímo přes Graph API (vlastní Meta aplikace, viz docs/).
@@ -23,6 +23,7 @@
 
 import { readFileSync, writeFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { resolve, basename } from 'node:path';
+import * as Z from './lib/zernio.js';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const POSTS = resolve(ROOT, 'posts');
@@ -31,7 +32,6 @@ const GRAPH = `https://graph.facebook.com/${V}`;
 const PAGE = process.env.FB_PAGE_ID;
 const TOKEN = process.env.FB_PAGE_TOKEN;
 const ZKEY = process.env.ZERNIO_API_KEY;
-const ZAPI = 'https://zernio.com/api/v1';
 const DRY = process.env.DRY_RUN === '1';
 const CHECK = process.argv.includes('--check');
 const VERIFY = process.argv.includes('--verify');
@@ -124,61 +124,38 @@ async function publishText(p, when) {
   return { id: j.id, kind: 'text' };
 }
 
-// ── Zernio ────────────────────────────────────────────────────────────────
-async function zfetch(path, opts = {}) {
-  const r = await fetch(`${ZAPI}${path}`, { ...opts, headers: { Authorization: `Bearer ${ZKEY}`, 'Content-Type': 'application/json', ...(opts.headers || {}) } });
-  const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(`Zernio ${path}: ${j.error || j.message || r.status}`);
-  return j;
-}
-
-let zAccount = process.env.ZERNIO_ACCOUNT_ID || null;
+// ── Zernio (API v2, klient ve scripts/lib/zernio.js) ─────────────────────────
+let zAccount = null;
 async function zernioAccount() {
   if (zAccount) return zAccount;
-  const j = await zfetch('/accounts');
-  const list = j.accounts || j.data || (Array.isArray(j) ? j : []);
-  const fb = list.find(a => a.platform === 'facebook' && (a.isActive !== false));
-  if (!fb) throw new Error('V Zerniu není připojený žádný Facebook účet (Connect → Facebook → vybrat stránku Mariánky).');
-  log(`Zernio: Facebook účet ${fb.displayName || fb.username || ''} (${fb._id || fb.id})`);
-  return (zAccount = fb._id || fb.id);
+  zAccount = await Z.facebookAccountId(ZKEY, process.env.ZERNIO_ACCOUNT_ID);
+  log(`Zernio: Facebook účet ${zAccount}`);
+  return zAccount;
 }
 
-async function zernioUpload(rel, contentType) {
-  const file = readFileSync(resolve(ROOT, rel));
-  const { uploadUrl, publicUrl } = await zfetch('/media/presign', { method: 'POST', body: JSON.stringify({ filename: basename(rel), contentType, size: file.length }) });
-  const up = await fetch(uploadUrl, { method: 'PUT', headers: { 'Content-Type': contentType }, body: file });
-  if (!up.ok) throw new Error(`Zernio upload ${rel}: ${up.status}`);
-  return publicUrl;
-}
+const zernioDelete = id => Z.deletePost(ZKEY, id);
 
-/** Smaže v Zerniu naplánovaný post (výměna za novou verzi). Vyšlý post smazat nejde. */
-async function zernioDelete(id) {
-  await zfetch(`/posts/${id}`, { method: 'DELETE' });
-}
-
-async function publishZernio(p, when) {
+async function publishZernio(p, when, f = '', replacing = null) {
   const accountId = await zernioAccount();
-  const body = { content: caption(p), platforms: [{ platform: 'facebook', accountId }] };
+  let media = null, reel = null;
   if (p.type === 'reel') {
-    body.mediaItems = [{ type: 'video', url: await zernioUpload(p.video, 'video/mp4') }];
-    body.platforms[0].platformSpecificData = { contentType: 'reel', isAiGenerated: p.is_ai_generated !== false, ...(p.title ? { title: p.title } : {}) };
+    media = { type: 'video', url: await Z.upload(ZKEY, resolve(ROOT, p.video), 'video/mp4') };
+    reel = { isAiGenerated: p.is_ai_generated !== false, title: p.title };
   } else if (p.type === 'photo') {
     const ct = /\.png$/i.test(p.image) ? 'image/png' : 'image/jpeg';
-    body.mediaItems = [{ type: 'image', url: await zernioUpload(p.image, ct) }];
+    media = { type: 'image', url: await Z.upload(ZKEY, resolve(ROOT, p.image), ct) };
   }
-  if (when) Object.assign(body, { scheduledFor: new Date(when * 1000).toISOString(), timezone: 'Europe/Prague' });
-  else body.publishNow = true;
-  const j = await zfetch('/posts', { method: 'POST', body: JSON.stringify(body) });
-  return { id: j.post?._id || j._id || j.id, kind: `${p.type} (zernio)` };
+  const body = Z.postBody({ content: caption(p), accountId, when, media, reel });
+  const res = await Z.createPost(ZKEY, body, Z.postKey(f, body, replacing || ''));
+  if (res.job) log(`… ${f}: Zernio dokončuje na pozadí (${res.job})`);
+  return { id: res.id, kind: `${p.type} (zernio)` };
 }
 
 async function verify() {
   if (ZKEY) {
-    const j = await zfetch('/accounts');
-    const list = j.accounts || j.data || (Array.isArray(j) ? j : []);
-    const fb = list.filter(a => a.platform === 'facebook');
-    log(`Zernio: připojených účtů ${list.length}, z toho Facebook ${fb.length}`);
-    for (const a of fb) log(`::notice title=Zernio Facebook::${a.displayName || a.username || a.name || '?'} · id ${a._id || a.id} · aktivní ${a.isActive !== false}`);
+    const fb = await Z.facebookAccounts(ZKEY);
+    log(`Zernio API v2: připojených Facebook účtů ${fb.length}`);
+    for (const a of fb) log(`::notice title=Zernio Facebook::${a.displayName || a.username || '?'} · id ${a.id} · stav ${a.status}${a.platformStatus ? ` / ${a.platformStatus}` : ''}`);
     if (!fb.length) { log('::error title=Zernio::Klíč funguje, ale není připojený žádný Facebook (Connect → Facebook → vybrat stránku).'); process.exit(1); }
     return;
   }
@@ -240,7 +217,7 @@ async function main() {
     if (DRY) { log(`[dry-run] ${f}: ${post.type} → ${how}`); continue; }
     try {
       const fn = ZKEY ? publishZernio : post.type === 'reel' ? publishReel : post.type === 'photo' ? publishPhoto : publishText;
-      const res = await fn(post, when);
+      const res = await fn(post, when, f, replacing ? post.fb.id : null);
       const oldId = replacing ? post.fb.id : null;
       post.fb = { ...res, state: when ? 'scheduled' : 'published', at: post.publish_at, sent_at: new Date().toISOString() };
       delete post.replace;
