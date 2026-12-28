@@ -4,10 +4,8 @@ name: Ověření připojení k Facebooku
 # Nic nepublikuje. Výsledek je v anotaci běhu (název stránky / chyba).
 
 on:
+  # Jen ručně: běh má k dispozici tokeny, proto se nespouští nad neschváleným kódem z větví.
   workflow_dispatch:
-  push:
-    branches: ['content/**']
-    paths: ['scripts/publish-fb.js', '.github/workflows/verify.yml']
 
 permissions:
   contents: read

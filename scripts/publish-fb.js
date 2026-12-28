@@ -22,7 +22,7 @@
 //   node scripts/publish-fb.js --verify   # ověří připojení (Zernio účet / token stránky), nic nepublikuje
 
 import { readFileSync, writeFileSync, readdirSync, existsSync, statSync } from 'node:fs';
-import { resolve, basename } from 'node:path';
+import { resolve, basename, relative, sep } from 'node:path';
 import * as Z from './lib/zernio.js';
 
 const ROOT = resolve(import.meta.dirname, '..');
@@ -48,6 +48,12 @@ function loadPosts() {
   });
 }
 
+/** Nahrávat ven se smí jen soubory z assets/ (ne cokoliv, co je na disku runneru). */
+function vAssets(cesta, pripony) {
+  const rel = relative(resolve(ROOT, 'assets'), resolve(ROOT, String(cesta)));
+  return !rel.startsWith('..') && resolve(ROOT, 'assets', rel) === resolve(ROOT, String(cesta)) && pripony.test(rel.split(sep).pop());
+}
+
 /** Validace jednoho příspěvku; vrací pole chyb. */
 export function validatePost(p, f = '') {
   const e = [];
@@ -58,11 +64,13 @@ export function validatePost(p, f = '') {
   if (p.publish_at && !/[+-]\d\d:\d\d$|Z$/.test(p.publish_at)) e.push('publish_at musí mít časové pásmo (+01:00 / +02:00)');
   if (p.type === 'reel') {
     if (!p.video) e.push('reel potřebuje video (cesta k MP4 v repu)');
+    else if (!vAssets(p.video, /\.mp4$/i)) e.push('video musí být soubor .mp4 ve složce assets/');
     else if (!existsSync(resolve(ROOT, p.video))) e.push(`video ${p.video} v repu není`);
     else if (statSync(resolve(ROOT, p.video)).size > 100 * 1024 * 1024) e.push('video je větší než 100 MB');
   }
   if (p.type === 'photo') {
     if (!p.image) e.push('photo potřebuje image (cesta k PNG/JPG v repu)');
+    else if (!vAssets(p.image, /\.(png|jpe?g)$/i)) e.push('image musí být soubor .png nebo .jpg ve složce assets/');
     else if (!existsSync(resolve(ROOT, p.image))) e.push(`obrázek ${p.image} v repu není`);
   }
   if (p.link && !/^https:\/\//.test(p.link)) e.push('link musí začínat https://');
