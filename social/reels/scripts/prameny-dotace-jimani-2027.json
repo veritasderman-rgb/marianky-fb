@@ -12,7 +12,7 @@
       "unit": "Kč (žádost o dotaci od ministerstva kultury)",
       "year": 2027,
       "source": "Usnesení Rady města č. 1602/26",
-      "quote": "Rada města 19. 11. 2026 schválila, že město požádá ministerstvo kultury o dotaci 485 000 korun na projekt o historickém jímání a rozvodech minerálních pramenů."
+      "quote": "Město žádá o dotaci 485 000 korun a rada schválila jeho finanční spoluúčast 208 000 korun."
     },
     {
       "id": "spoluucast",
@@ -20,7 +20,7 @@
       "unit": "Kč (spoluúčast města)",
       "year": 2027,
       "source": "Usnesení Rady města č. 1602/26",
-      "quote": "Rada zároveň schválila spoluúčast města 208 000 korun."
+      "quote": "Město žádá o dotaci 485 000 korun a rada schválila jeho finanční spoluúčast 208 000 korun."
     },
     {
       "id": "celkem",
@@ -28,7 +28,7 @@
       "unit": "Kč (celkové náklady projektu)",
       "year": 2027,
       "source": "Usnesení Rady města č. 1602/26",
-      "quote": "Celkové náklady se předpokládají ve výši 693 000 korun."
+      "quote": "Předpokládané celkové náklady jsou 693 000 korun."
     }
   ],
   "footnote": "1 postavička = 100 000 Kč · usnesení rady č. 1602/26",
